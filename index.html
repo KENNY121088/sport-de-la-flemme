@@ -69,21 +69,39 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:8px 4px;bord
 .m img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;margin-bottom:6px}.m b{color:var(--teal);display:block}.m span{font-size:14px;color:var(--soft)}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
-#inst{position:fixed;inset:0;z-index:20;background:linear-gradient(160deg,#ef5a3c,#ff8a5b 55%,#ffb627);color:#fff;display:none;overflow:auto;padding:calc(env(safe-area-inset-top) + 28px) 22px calc(env(safe-area-inset-bottom) + 28px)}
+#inst{position:fixed;inset:0;z-index:20;background:#fff;color:#1c1c1e;display:none;overflow:auto;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Outfit,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 14px) 0 calc(env(safe-area-inset-bottom) + 30px)}
 #inst.on{display:block}
-#inst .in{max-width:460px;margin:0 auto;text-align:center}
-#inst .ico{width:120px;height:120px;border-radius:28px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);margin:10px auto 18px;display:block}
-#inst h2{font-size:34px;font-weight:800}
-#inst .tag{font-size:18px;margin:8px 0 22px;opacity:.95}
-#inst .feat{display:grid;gap:10px;text-align:left;background:rgba(255,255,255,.16);border-radius:20px;padding:16px 18px;margin-bottom:22px}
-#inst .feat div{display:flex;gap:12px;align-items:center;font-weight:600}
-#inst .feat span{width:34px;height:34px;border-radius:10px;background:#fff;color:#ef5a3c;display:grid;place-items:center;font-weight:800;flex:none}
-#inst .go{width:100%;border:0;border-radius:18px;background:#fff;color:#ef5a3c;font-size:19px;font-weight:800;padding:16px;min-height:56px;box-shadow:0 12px 30px -12px rgba(0,0,0,.4)}
-#inst .later{background:none;border:0;color:#fff;text-decoration:underline;margin-top:14px;font-size:16px}
-#inst .ios{display:none;text-align:left;background:#fff;color:#1c1f24;border-radius:20px;padding:18px;margin-top:16px}
-#inst .ios.on{display:block}
-#inst .ios ol{margin:8px 0 0;padding-left:22px}#inst .ios li{margin:10px 0}
-#inst .ios svg{width:22px;height:22px;vertical-align:-5px;color:#0a84ff}
+#inst .in{max-width:720px;margin:0 auto;padding:0 20px}
+#inst .hd{display:flex;gap:18px;align-items:flex-start;padding:10px 0 18px;border-bottom:1px solid #e5e5ea}
+#inst .ico{width:118px;height:118px;border-radius:26px;box-shadow:0 0 0 1px rgba(0,0,0,.06);flex:none}
+#inst h2{font-size:22px;font-weight:700;margin:4px 0 2px;line-height:1.15}
+#inst .st{color:#8e8e93;font-size:15px;margin:0 0 14px}
+#inst .get{border:0;border-radius:99px;background:#0a84ff;color:#fff;font-weight:700;font-size:16px;padding:7px 26px;min-height:36px;letter-spacing:.02em}
+#inst .meta{display:flex;overflow-x:auto;border-bottom:1px solid #e5e5ea;padding:12px 0}
+#inst .meta div{flex:1 0 110px;text-align:center;border-right:1px solid #e5e5ea;padding:0 8px}
+#inst .meta div:last-child{border-right:0}
+#inst .meta small{display:block;color:#8e8e93;font-size:11px;font-weight:600;text-transform:uppercase}
+#inst .meta b{display:block;font-size:20px;color:#3c3c43;margin:2px 0}
+#inst .meta span{font-size:12px;color:#8e8e93}
+#inst h3{font-size:21px;font-weight:700;margin:22px 0 10px}
+#inst .shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+#inst .shots img{width:220px;flex:none;border-radius:22px;border:1px solid #e5e5ea;scroll-snap-align:start}
+#inst p.d{font-size:15px;line-height:1.5;color:#1c1c1e;margin:0}
+#inst .info{border-top:1px solid #e5e5ea;margin-top:8px}
+#inst .info div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e5e5ea;font-size:15px}
+#inst .info div span:first-child{color:#8e8e93}
+#inst .later{background:none;border:0;color:#0a84ff;font-size:16px;margin:22px auto 0;display:block}
+#sheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.4);display:none;align-items:flex-end;justify-content:center}
+#sheet.on{display:flex}
+#sheet .sh{background:#fff;color:#1c1c1e;width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:22px 22px calc(env(safe-area-inset-bottom) + 22px)}
+#sheet ol{margin:10px 0 0;padding-left:22px;font-size:16px}#sheet li{margin:12px 0}
+#sheet svg{width:22px;height:22px;vertical-align:-5px;color:#0a84ff}
+#sheet .ok{width:100%;border:0;border-radius:14px;background:#0a84ff;color:#fff;font-weight:700;font-size:17px;padding:14px;margin-top:10px}
+#ob{position:fixed;inset:0;z-index:15;background:var(--bg);display:none;overflow:auto;padding:calc(env(safe-area-inset-top) + 30px) 22px 30px}
+#ob.on{display:block}
+#ob .in{max-width:460px;margin:0 auto}
+#ob label{display:block;font-weight:700;margin:18px 0 6px}
+#ob input{width:100%}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -129,7 +147,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:8px 4px;bord
       <div class="card" style="background:#fff3ef">
         <h3>À éviter et à surveiller</h3>
         <ul class="kl">
-          <li>Gras, très sucré, sodas : ils passent mal avec le traitement</li>
+          <li>Gras, très sucré, sodas : ils calent vite et passent mal</li>
           <li>Tête qui tourne pendant l'effort : arrête-toi, bois, mange un peu</li>
           <li>Consulte vite si forte douleur au ventre, vomissements qui durent ou cœur qui s'emballe</li>
         </ul>
@@ -138,36 +156,61 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:8px 4px;bord
   </section>
 </main>
 <div class="toast" id="toast"></div>
-<div id="inst" role="dialog" aria-label="Installer l'appli"><div class="in">
-  <img class="ico" src="icon-512.png" alt="">
-  <h2>Le sport de la flemme</h2>
-  <p class="tag">Ton coach fessiers + Kinect, directement sur ton téléphone.</p>
-  <div class="feat">
-    <div><span>1</span>La séance du jour avec les photos</div>
-    <div><span>2</span>Ta progression, tes niveaux et tes badges</div>
-    <div><span>3</span>Ton poids et ta courbe</div>
-    <div><span>4</span>Marche même sans internet</div>
+<div id="inst" role="dialog" aria-label="Télécharger l'appli"><div class="in">
+  <div class="hd"><img class="ico" src="icon-512.png" alt=""><div>
+    <h2>Le sport de la flemme</h2><p class="st">Fessiers, Kinect et suivi du poids</p>
+    <button class="get" id="instGo">OBTENIR</button></div></div>
+  <div class="meta">
+    <div><small>Prix</small><b>0 €</b><span>Gratuit</span></div>
+    <div><small>Catégorie</small><b>♥</b><span>Santé et forme</span></div>
+    <div><small>Programme</small><b>21</b><span>jours</span></div>
+    <div><small>Compte</small><b>Aucun</b><span>rien à créer</span></div>
+    <div><small>Langue</small><b>FR</b><span>Français</span></div>
   </div>
-  <button class="go" id="instGo">Télécharger l'appli sur mon téléphone</button>
-  <div class="ios" id="instIos">
-    <b>Sur iPhone, c'est 3 gestes :</b>
-    <ol>
-      <li>Touche <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> <b>Partager</b> en bas de Safari</li>
-      <li>Fais défiler et choisis <b>« Sur l'écran d'accueil »</b></li>
-      <li>Touche <b>Ajouter</b> en haut à droite</li>
-    </ol>
-    <p id="instSaf" style="display:none;color:#9b2c14;font-weight:600;margin:8px 0 0">Ouvre d'abord ce lien dans Safari : les autres navigateurs ne savent pas toujours installer l'appli.</p>
+  <h3>Aperçu</h3>
+  <div class="shots"><img src="shots/1.webp" alt="Séance du jour"><img src="shots/2.webp" alt="Séance Kinect"><img src="shots/3.webp" alt="Progrès et poids"><img src="shots/4.webp" alt="Programme"></div>
+  <h3>Description</h3>
+  <p class="d">Pas envie de bouger ? Parfait, cette appli est faite pour toi. 3 semaines pour réveiller tes fessiers à la maison, sans matériel : des séances courtes avec les photos de chaque exercice, des soirées danse sur Kinect, une marche à ton rythme et des repas sans cuisson.<br><br>Coche tes séances, monte de niveau (de « Flemme olympique » à « Reine de la flemme vaincue »), gagne des badges et suis ta courbe de poids.</p>
+  <h3>Nouveautés</h3>
+  <p class="d"><b>Version 1.0</b> · Première version : programme 3 semaines, Kinect, suivi du poids, badges.</p>
+  <h3>Informations</h3>
+  <div class="info">
+    <div><span>Fonctionne sur</span><span>iPhone et Android</span></div>
+    <div><span>Données</span><span>Restent sur ton téléphone</span></div>
+    <div><span>Hors connexion</span><span>Oui</span></div>
+    <div><span>Prix</span><span>Gratuit</span></div>
   </div>
-  <button class="later" id="instLater">Continuer sans installer</button>
+  <button class="later" id="instLater">Ouvrir sans installer</button>
+</div></div>
+<div id="sheet"><div class="sh">
+  <b style="font-size:19px" id="shT">Installer sur ton iPhone</b>
+  <ol id="shL">
+    <li>Touche <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> <b>Partager</b> en bas de Safari</li>
+    <li>Choisis <b>« Sur l'écran d'accueil »</b></li>
+    <li>Touche <b>Ajouter</b> : l'icône arrive à côté de tes applis</li>
+  </ol>
+  <p id="instSaf" style="display:none;color:#c4321b;font-weight:600">Ouvre d'abord ce lien dans Safari pour pouvoir l'installer.</p>
+  <button class="ok" id="shOk">J'ai compris</button>
+</div></div>
+<div id="ob"><div class="in">
+  <img src="icon-512.png" alt="" style="width:84px;border-radius:20px">
+  <h2 style="font-size:30px;margin-top:14px">Bienvenue !</h2>
+  <p class="soft">Deux infos et c'est parti. Tout reste sur ton téléphone.</p>
+  <form id="obf">
+    <label for="obk">Ton poids aujourd'hui (kg)</label><input type="number" id="obk" step="0.1" min="30" max="300" placeholder="Facultatif">
+    <label for="obd">Je commence le</label><input type="date" id="obd">
+    <p class="soft" style="font-size:14px">Le programme démarre toujours un lundi.</p>
+    <button class="btn" style="width:100%;margin-top:14px;font-size:18px">C'est parti</button>
+  </form>
 </div></div>
 
 
 <script>
 {
 const KEY='flemme-v1';
-const DEF={start:'2026-12-07',done:{},ex:{},weights:[{d:'2026-11-28',kg:106},{d:'2026-12-05',kg:104}]};
+const DEF={start:'2026-12-07',done:{},ex:{},weights:[]};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
-if(!S)S=JSON.parse(JSON.stringify(DEF));
+const isNew=!S;if(!S)S=JSON.parse(JSON.stringify(DEF));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -301,12 +344,18 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e}
 let skip=false;try{skip=sessionStorage.getItem('flemme-skip')==='1'}catch(e){}
 if(!standalone&&!skip)inst.classList.add('on');
 document.getElementById('instGo').addEventListener('click',async()=>{
-  if(deferred){deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==='accepted'){inst.classList.remove('on');toast('Appli installée !')}return}
-  document.getElementById('instIos').classList.add('on');
+  if(deferred){deferred.prompt();const r=await deferred.userChoice;deferred=null;if(r.outcome==='accepted')closeInst();return}
+  if(!isIOS){document.getElementById('shT').textContent='Installer sur ton téléphone';document.getElementById('shL').innerHTML='<li>Touche le menu <b>⋮</b> en haut à droite de Chrome</li><li>Choisis <b>« Installer l\'application »</b> ou <b>« Ajouter à l\'écran d\'accueil »</b></li>'}
   if(isIOS&&!isSafari)document.getElementById('instSaf').style.display='block';
-  if(!isIOS){document.getElementById('instIos').innerHTML='<b>Sur Android :</b><ol><li>Touche le menu ⋮ en haut à droite de Chrome</li><li>Choisis <b>« Installer l\'application »</b> ou <b>« Ajouter à l\'écran d\'accueil »</b></li></ol>'}
+  document.getElementById('sheet').classList.add('on');
 });
-document.getElementById('instLater').addEventListener('click',()=>{inst.classList.remove('on');try{sessionStorage.setItem('flemme-skip','1')}catch(e){}});
+document.getElementById('shOk').addEventListener('click',()=>document.getElementById('sheet').classList.remove('on'));
+const ob=document.getElementById('ob');
+function closeInst(){inst.classList.remove('on');try{sessionStorage.setItem('flemme-skip','1')}catch(e){}if(isNew&&!S.onb)ob.classList.add('on')}
+document.getElementById('instLater').addEventListener('click',closeInst);
+document.getElementById('obd').value=iso(monday(today(),true));
+if((standalone||skip)&&isNew&&!S.onb)ob.classList.add('on');
+document.getElementById('obf').addEventListener('submit',e=>{e.preventDefault();const k=parseFloat(document.getElementById('obk').value),d=document.getElementById('obd').value;S.start=iso(monday(d?parse(d):today(),true&&!d));if(k>30)S.weights=[{d:iso(today()),kg:k}];S.onb=1;save();ob.classList.remove('on');render();toast('C\'est parti !')});
 window.addEventListener('appinstalled',()=>{inst.classList.remove('on')});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
