@@ -59,6 +59,7 @@ nav.tabs button.on{color:var(--coral)}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .bd{border-radius:16px;padding:12px;background:#f6efe9;color:#a59a92;font-size:14px}.bd b{display:block;font-size:15px}
 .bd.got{background:#fff0cc;color:var(--ink)}
+.wph{display:flex;align-items:center;gap:12px;margin:10px 0 4px;flex-wrap:wrap}.wph .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.wph img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:2px solid var(--line)}#wres{flex:1 1 160px;font-size:14px;color:var(--soft)}#wres.ok{color:var(--green);font-weight:600}#wres.warn{color:#b45309;font-weight:600}.th{width:40px;height:40px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:8px;cursor:pointer}
 .fig{position:relative;height:240px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
 .pz{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block;margin-bottom:12px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -301,9 +302,10 @@ function drawStats(){
   '<div class="row" style="margin-top:14px;gap:24px"><div><span class="big">'+n+'</span><span class="soft"> / 21 jours</span></div><div><span class="big">'+streak()+'</span><span class="soft"> jours d\'affilée</span></div></div></div>'+
   '<div class="card"><img src="img/pesee.webp" alt="" class="pz"><p class="soft" style="margin:0">Poids · pesée le samedi matin, à jeun</p><div class="row" style="gap:24px"><div><span class="big">'+(w.length?w[w.length-1].kg:'–')+'</span><span class="soft"> kg</span></div><div><span class="big" style="color:var(--green)">'+(lost>0?'−'+lost:lost)+'</span><span class="soft"> kg perdus</span></div></div>'+
   '<div class="fig"><svg id="chart"></svg></div>'+
+  '<div class="wph"><label class="btn alt" for="wph">📷 Photo de la balance</label><input type="file" id="wph" accept="image/*" hidden><span id="wthumb"></span><div id="wres">Prends la photo de ta balance : je lis le chiffre pour toi.</div></div>'+
   '<form class="row" id="wf" style="margin-top:8px"><input type="date" id="wd" value="'+iso(today())+'" aria-label="Date"><input type="number" id="wk" step="0.1" min="30" max="300" placeholder="Poids en kg" aria-label="Poids en kg"><button class="btn">Ajouter</button></form></div></div>'+
   '<div class="card"><h3>Badges</h3><div class="badges" style="margin-top:10px">'+BADGES.map(b=>'<div class="bd'+(b[2]()?' got':'')+'"><b>'+(b[2]()?'★ ':'☆ ')+b[0]+'</b>'+b[1]+'</div>').join('')+'</div></div>'+
-  '<div class="grid2"><div class="card"><h3>Historique des pesées</h3><table>'+w.slice().reverse().map(x=>'<tr><td>'+parse(x.d).toLocaleDateString('fr-FR')+'</td><td class="n">'+x.kg+' kg</td><td class="n"><button class="btn ghost" data-del="'+x.d+'" style="padding:4px 12px;min-height:36px">Suppr.</button></td></tr>').join('')+'</table></div>'+
+  '<div class="grid2"><div class="card"><h3>Historique des pesées</h3><table>'+w.slice().reverse().map(x=>'<tr><td>'+(x.p?'<img class="th" src="'+x.p+'" alt="Photo de la balance" data-ph="'+x.d+'">':'')+parse(x.d).toLocaleDateString('fr-FR')+'</td><td class="n">'+x.kg+' kg</td><td class="n"><button class="btn ghost" data-del="'+x.d+'" style="padding:4px 12px;min-height:36px">Suppr.</button></td></tr>').join('')+'</table></div>'+
   '<div class="card"><h3>Réglages</h3><p class="soft">Date de début du programme (toujours calée sur un lundi)</p><div class="row"><input type="date" id="sd" value="'+S.start+'"><button class="btn alt" id="sdb">Enregistrer</button></div>'+
   '<p class="soft" style="margin-top:18px">Tes données restent sur ce téléphone.</p><div class="row"><button class="btn ghost" id="exp">Copier une sauvegarde</button><button class="btn ghost" id="rst">Relancer le programme</button></div></div></div>';
   drawChart();
@@ -328,12 +330,28 @@ document.addEventListener('click',e=>{
   const t=e.target;
   if(t.id==='dayDone'){const i=dayIdx(today());S.done[i]=!S.done[i];save();render();if(S.done[i])toast('Bravo ! Le canapé pleure 😤')}
   if(t.dataset&&t.dataset.ex){const id=t.dataset.ex;S.ex[id]=!S.ex[id];const i=+id.split('-')[0];const all=info(i).wk.ex.every(([k])=>S.ex[i+'-'+k]);if(all&&!S.done[i]){S.done[i]=true;toast('Séance complète, cochée automatiquement !')}save();render()}
+  if(t.dataset&&t.dataset.ph){const w=S.weights.find(x=>x.d===t.dataset.ph);if(w&&w.p){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:20;display:flex;align-items:center;justify-content:center;padding:16px';o.innerHTML='<img src="'+w.p+'" style="max-width:100%;max-height:100%;border-radius:16px">';o.onclick=()=>o.remove();document.body.appendChild(o)}}
   if(t.dataset&&t.dataset.del){S.weights=S.weights.filter(x=>x.d!==t.dataset.del);save();drawStats()}
   if(t.id==='sdb'){const v=document.getElementById('sd').value;if(v){S.start=iso(monday(parse(v)));save();render();toast('Date enregistrée')}}
   if(t.id==='rst'){if(t.dataset.c){S.done={};S.ex={};S.start=iso(monday(today(),true));save();render();toast('Programme relancé')}else{t.dataset.c=1;t.textContent='Toucher encore pour confirmer'}}
-  if(t.id==='exp'){navigator.clipboard.writeText(JSON.stringify(S)).then(()=>toast('Sauvegarde copiée')).catch(()=>toast('Copie impossible ici'))}
+  if(t.id==='exp'){navigator.clipboard.writeText(JSON.stringify(S,(k,v)=>k==='p'?undefined:v)).then(()=>toast('Sauvegarde copiée')).catch(()=>toast('Copie impossible ici'))}
 });
-document.addEventListener('submit',e=>{if(e.target.id!=='wf')return;e.preventDefault();const d=document.getElementById('wd').value,k=parseFloat(document.getElementById('wk').value);if(!d||!(k>30)){toast('Entre un poids valide');return}S.weights=S.weights.filter(x=>x.d!==d);S.weights.push({d,kg:k});save();drawStats();toast('Pesée enregistrée')});
+document.addEventListener('submit',e=>{if(e.target.id!=='wf')return;e.preventDefault();const d=document.getElementById('wd').value,k=parseFloat(document.getElementById('wk').value);if(!d||!(k>30)){toast('Entre un poids valide');return}S.weights=S.weights.filter(x=>x.d!==d);const ent={d,kg:k};if(PW.p)ent.p=PW.p;S.weights.push(ent);PW.p=null;save();drawStats();toast('Pesée enregistrée')});
+const PW={p:null};
+function fmtKg(v){return String(v).replace('.',',')}
+document.addEventListener('change',async e=>{
+  if(e.target.id!=='wph')return;const f=e.target.files&&e.target.files[0];if(!f)return;
+  const res=document.getElementById('wres'),th=document.getElementById('wthumb');
+  res.className='';res.textContent='Je lis la photo…';
+  try{
+    PW.p=await Balance.miniature(f);th.innerHTML='<img src="'+PW.p+'" alt="Ta photo" style="width:64px;height:64px;object-fit:cover;border-radius:12px">';
+    const r=await Balance.lire(f,m=>{if(m.status&&/loading|initial/.test(m.status))res.textContent='Premier chargement du lecteur (quelques secondes)…'});
+    const wk=document.getElementById('wk');
+    if(r){wk.value=r.kg;res.className=r.sure?'ok':'warn';res.textContent=r.sure?'J\'ai lu '+fmtKg(r.kg)+' kg. Vérifie sur la photo, puis touche Ajouter.':'Je crois lire '+fmtKg(r.kg)+' kg, mais je ne suis pas sûr. Vérifie bien le chiffre.'}
+    else{res.className='warn';res.textContent='Je n\'ai pas réussi à lire le chiffre. Écris-le toi-même : la photo sera gardée avec la pesée.'}
+  }catch(err){res.className='warn';res.textContent='Lecture impossible ici (pas de connexion au premier essai ?). Écris le chiffre : la photo sera gardée.'}
+  e.target.value='';
+});
 const ro=new ResizeObserver(drawChart);ro.observe(document.body);
 render();
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -360,5 +378,6 @@ window.addEventListener('appinstalled',()=>{inst.classList.remove('on')});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+<script src="ocr/lire.js"></script>
 </body>
 </html>
