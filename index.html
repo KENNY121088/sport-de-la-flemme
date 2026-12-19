@@ -307,8 +307,9 @@ function drawStats(){
   '<div class="card"><h3>Badges</h3><div class="badges" style="margin-top:10px">'+BADGES.map(b=>'<div class="bd'+(b[2]()?' got':'')+'"><b>'+(b[2]()?'★ ':'☆ ')+b[0]+'</b>'+b[1]+'</div>').join('')+'</div></div>'+
   '<div class="grid2"><div class="card"><h3>Historique des pesées</h3><table>'+w.slice().reverse().map(x=>'<tr><td>'+(x.p?'<img class="th" src="'+x.p+'" alt="Photo de la balance" data-ph="'+x.d+'">':'')+parse(x.d).toLocaleDateString('fr-FR')+'</td><td class="n">'+x.kg+' kg</td><td class="n"><button class="btn ghost" data-del="'+x.d+'" style="padding:4px 12px;min-height:36px">Suppr.</button></td></tr>').join('')+'</table></div>'+
   '<div class="card"><h3>Réglages</h3><p class="soft">Date de début du programme (toujours calée sur un lundi)</p><div class="row"><input type="date" id="sd" value="'+S.start+'"><button class="btn alt" id="sdb">Enregistrer</button></div>'+
+  '<p class="soft" style="margin-top:18px">Alertes sur ton téléphone, même quand l\'appli est fermée.</p><div class="row"><button class="btn alt" id="notifBtn">Activer les notifications</button></div><div id="codeBox" hidden style="margin-top:12px"><p class="soft" style="margin:0 0 6px">Dernière étape : touche « Copier le code » et envoie-le à Claude (une seule fois).</p><textarea id="codeTxt" readonly aria-label="Code des notifications" style="width:100%;min-height:90px;border:2px solid var(--line);border-radius:14px;padding:10px;font-size:13px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="codeCopy">Copier le code</button><button class="btn ghost" id="codeClose">Fermer</button></div></div>'+
   '<p class="soft" style="margin-top:18px">Tes données restent sur ce téléphone.</p><div class="row"><button class="btn ghost" id="exp">Copier une sauvegarde</button><button class="btn ghost" id="rst">Relancer le programme</button></div></div></div>';
-  drawChart();
+  drawChart();notifState();
 }
 
 function drawChart(){
@@ -352,6 +353,30 @@ document.addEventListener('change',async e=>{
   }catch(err){res.className='warn';res.textContent='Lecture impossible ici (pas de connexion au premier essai ?). Écris le chiffre : la photo sera gardée.'}
   e.target.value='';
 });
+
+/* ===== Notifications ===== */
+const VAPID="BPhNAu0OJDAdthosdJ5tlNhd5DGCoYGhIXmgNG3OQw5V7sI0GK2KUiQck370IYxgjV1a8hTNU3BYYf2H353yzP4",b64=x=>{const p="=".repeat((4-x.length%4)%4),r=atob((x+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+function notifState(){const b=document.getElementById('notifBtn');if(!b||!('serviceWorker' in navigator))return;
+  navigator.serviceWorker.ready.then(r=>r.pushManager&&r.pushManager.getSubscription()).then(s=>{if(s)b.textContent='Notifications activées ✓'}).catch(()=>{})}
+document.addEventListener('click',async e=>{
+  const t=e.target;
+  if(t.id==='notifBtn'){
+    try{
+      if(!('PushManager' in window)||!('Notification' in window)){toast('Il faut ouvrir l\'appli installée sur l\'écran d\'accueil');return}
+      const perm=await Notification.requestPermission();if(perm!=='granted'){toast('Autorise les notifications dans les réglages du téléphone');return}
+      const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+      if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
+      t.textContent='Notifications activées ✓';
+      document.getElementById('codeTxt').value=JSON.stringify(sub);const cb=document.getElementById('codeBox');cb.hidden=false;cb.scrollIntoView({block:'center'});
+    }catch(err){toast('Impossible : '+(err&&err.message?err.message:'erreur'))}
+  }
+  if(t.id==='codeCopy'){const ta=document.getElementById('codeTxt');
+    try{await navigator.clipboard.writeText(ta.value);toast('Code copié')}catch(x){ta.select();document.execCommand('copy');toast('Code copié')}}
+  if(t.id==='codeClose')document.getElementById('codeBox').hidden=true;
+});
+/* chiffre rouge : effacé à l'ouverture et au retour dans l'appli */
+const clearBadge=()=>{try{navigator.clearAppBadge&&navigator.clearAppBadge()}catch(e){}};
+clearBadge();document.addEventListener('visibilitychange',()=>{if(!document.hidden){clearBadge();if(window.__swr)window.__swr.update().catch(()=>{})}});
 const ro=new ResizeObserver(drawChart);ro.observe(document.body);
 render();
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -375,7 +400,9 @@ document.getElementById('obd').value=iso(monday(today(),true));
 if((standalone||skip)&&isNew&&!S.onb)ob.classList.add('on');
 document.getElementById('obf').addEventListener('submit',e=>{e.preventDefault();const k=parseFloat(document.getElementById('obk').value),d=document.getElementById('obd').value;S.start=iso(monday(d?parse(d):today(),true&&!d));if(k>30)S.weights=[{d:iso(today()),kg:k}];S.onb=1;save();ob.classList.remove('on');render();toast('C\'est parti !')});
 window.addEventListener('appinstalled',()=>{inst.classList.remove('on')});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{window.__swr=r;r.update().catch(()=>{})}).catch(()=>{})}
 }
 </script>
 <script src="ocr/lire.js"></script>
