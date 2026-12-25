@@ -292,8 +292,10 @@ function routineHTML(i){
 }
 function drawCare(){
   const i=Math.max(0,dayIdx(today())),cw=cycleWeek(i),pz=cw===3;
-  const dn=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],fd=[1,2,3,4,5,6,0].map(d=>'<li><b>'+dn[d]+' :</b> '+({0:'Repos, soins simples',1:FORT[1],2:FORT[2],3:'Repos, soins simples',4:FORT[1],5:FORT[2],6:'Repos, soins simples'})[d]+'</li>').join('');
-  document.getElementById('v-care').innerHTML=routineHTML(i)+
+  const dn=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],fd=[1,2,3,4,5,6,0].map(d=>'<li><b>'+dn[d]+' :</b> '+({0:'Repos, soins simples',1:FORT[1],2:FORT[2],3:'Repos, soins simples',4:FORT[1],5:FORT[2]+', puis peeling rouge après 4 semaines de routine',6:'Repos, soins simples'})[d]+'</li>').join('');
+  const VIS='<div class="card"><h2>Mes soins du visage</h2><p class="soft" style="margin:4px 0 12px">Tu suis l\'image, la voix et le décompte.</p><a class="btn" href="soins.html" style="display:block;text-align:center;text-decoration:none;font-size:18px;padding:16px">▶ Faire ma routine</a><a class="btn ghost" href="suivi.html" style="display:block;text-align:center;text-decoration:none;margin-top:10px">📸 Mes photos avant / après</a></div>';
+  if(!PS()){document.getElementById('v-care').innerHTML=VIS;return}
+  document.getElementById('v-care').innerHTML=VIS+routineHTML(i)+
   '<div class="card"><h2>Cuisses : programme cellulite</h2><p class="soft" style="margin:4px 0 8px">Cycle : 3 semaines de palper-rouler tous les soirs, puis 1 semaine de pause, puis on recommence.</p><div class="alert '+(pz?'yel':'grn')+'" style="margin:0 0 10px">'+(pz?'Semaine 4 du cycle : pause du palper-rouler.':'Semaine '+(cw+1)+' du cycle sur 4 : palper-rouler tous les soirs.')+'</div>'+
   '<div class="step"><b>Matin, sur peau propre et sèche</b>Gel Percutaféine (caféine 5 %) sur les cuisses, 2 minutes de massage pour le faire pénétrer. Pas sur une peau irritée ou abîmée.<img class="cimg" src="img/c-perc.webp" alt=""></div>'+
   '<div class="step"><b>Soir, après la douche, peau tiède'+(pz?' (en pause cette semaine)':'')+'</b>Palper-rouler avec de l\'huile de noyau d\'abricot : 1 cuillère à café par cuisse. Pince la peau entre le pouce et les doigts, fais-la rouler du bas vers le haut de la cuisse. 5 minutes par cuisse : avant, côtés et arrière. Ça peut rougir un peu, c\'est normal. Jamais de douleur vive ni de bleus.'+(pz?'':'<img class="cimg" src="img/c-palp.webp" alt="">')+'</div>'+
@@ -431,7 +433,7 @@ function drawChart(){
    '<text x="'+p.l+'" y="'+(H-6)+'" font-size="12" fill="#5b5f66">'+parse(w[0].d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+'</text><text x="'+(Wd-p.r)+'" y="'+(H-6)+'" font-size="12" text-anchor="end" fill="#5b5f66">'+parse(w[w.length-1].d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+'</text>';
 }
 
-function render(){const sb=document.getElementById('sub');if(sb)sb.textContent=PS()?'Peau ferme 2027 : jambes, fessiers et peau ferme.':'Ton programme fessiers + Kinect, jour par jour.';const nv=document.getElementById('nav'),nc=document.getElementById('navCare');if(nc){nc.style.display=PS()?'':'none';nv.classList.toggle('five',PS())}document.getElementById('v-food').innerHTML=PS()?FOODP:FOOD0;if(PS())drawCare();else if(document.querySelector('#nav button.on[data-v=care]')){document.querySelector('#nav button[data-v=today]').click()}drawToday();drawProg();drawStats()}
+function render(){const sb=document.getElementById('sub');if(sb)sb.textContent=PS()?'Peau ferme 2027 : jambes, fessiers et peau ferme.':'Ton programme fessiers + Kinect, jour par jour.';const nv=document.getElementById('nav'),nc=document.getElementById('navCare');if(nc){nc.style.display='';nv.classList.add('five')}document.getElementById('v-food').innerHTML=PS()?FOODP:FOOD0;drawCare();drawToday();drawProg();drawStats()}
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));if(b.dataset.v==='stats')drawChart();window.scrollTo(0,0)});
 document.addEventListener('click',e=>{
   const t=e.target;
@@ -514,6 +516,7 @@ if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{window.__swr=r;r.update().catch(()=>{})}).catch(()=>{})}
 }
+if(location.hash==='#soins'){document.querySelector('#nav button[data-v=care]').click();history.replaceState(null,'','./')}
 </script>
 <script src="ocr/lire.js"></script>
 </body>

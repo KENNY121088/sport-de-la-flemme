@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Avant / après</title>
+<style>
+:root{--bg:#fff4ee;--ink:#1c1f24;--soft:#5b5f66;--coral:#ef5a3c;--green:#2f9e5b;--line:#f1ddd3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Outfit,system-ui,sans-serif;font-size:17px;line-height:1.4}
+button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.w{max-width:1100px;margin:0 auto;padding:14px 14px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+h1{font-size:27px;margin:0}h2{font-size:20px;margin:0}p{margin:0}.soft{color:var(--soft)}
+.big{background:var(--coral);color:#fff;font-weight:800;border-radius:16px;min-height:56px;width:100%;font-size:18px}.big.g{background:var(--green)}.sec{background:#fff;font-weight:700;border-radius:14px;min-height:48px;padding:0 14px}
+.col{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo button{background:#fff;border-radius:18px;overflow:hidden;padding:0;position:relative}.duo .im{aspect-ratio:3/4;display:grid;place-items:center;background:#f9e6dc;overflow:hidden}.duo img{width:100%;height:100%;object-fit:cover;display:block}.duo svg{width:56%;height:62%}.duo span{display:block;padding:8px 4px;font-weight:700;font-size:15px}.duo i{position:absolute;left:8px;top:8px;font-style:normal;font-weight:800;font-size:14px;background:#1c1f24cc;color:#fff;border-radius:20px;padding:4px 11px}.duo .pl{position:absolute;left:50%;top:41%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--coral);color:#fff;font-size:34px;line-height:52px;font-weight:700}
+.calc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.calc div{background:#fff;border-radius:14px;padding:10px 4px;font-size:14px;color:var(--soft)}.calc b{display:block;font-size:25px;color:var(--ink);line-height:1.15}
+.cal{background:#fff;border-radius:18px;padding:12px;display:grid;gap:10px}.cal .row{justify-content:space-between}.fl{width:44px;height:44px;border-radius:12px;background:var(--bg);font-size:15px}.fl:disabled{opacity:.25}.g7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.g7>div{display:grid;gap:5px;justify-items:center;padding:6px 0;border-radius:12px;font-size:13px;color:var(--soft)}.g7 .auj{background:#ffe9df;color:var(--ink)}.g7 b{font-size:16px;color:var(--ink)}.g7 button{width:100%;max-width:44px;aspect-ratio:1;border-radius:12px;background:var(--bg);font-size:18px;padding:0;filter:grayscale(1);opacity:.6}.g7 button.on{background:var(--green);filter:none;opacity:1;position:relative}.g7 button.on::after{content:'✓';position:absolute;right:-3px;top:-6px;width:19px;height:19px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}.g7 button:disabled{opacity:.18}#ws{text-align:center;font-weight:700}
+.seg{display:flex;gap:8px}.seg button{flex:1;min-height:44px;background:#fff;border-radius:13px;font-weight:800;color:var(--soft)}.seg .on{background:var(--ink);color:#fff}
+.cmp{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#f9e6dc;touch-action:none;max-height:72vh;margin:0 auto;width:100%;max-width:calc(72vh*.75)}.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}.cmp .l{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff}.cmp .l::after{content:'◀ ▶';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:30px;padding:9px 10px;font-size:13px;white-space:nowrap;color:var(--ink)}.tag{position:absolute;bottom:10px;background:#1c1f24cc;color:#fff;border-radius:20px;padding:4px 11px;font-weight:700;font-size:14px}
+select{font:inherit;font-weight:700;border:0;border-radius:13px;background:#fff;min-height:46px;padding:0 10px;flex:1;min-width:0;color:inherit}
+.row{display:flex;gap:8px;align-items:center}
+#cam{position:fixed;inset:0;background:#000;z-index:9;display:flex;flex-direction:column}#cam .v{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}#cam .f{position:relative;height:100%;max-width:100%;aspect-ratio:3/4;overflow:hidden}#cam video,#cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}#cam .gh{opacity:.28;transform:none}#cam svg{position:absolute;inset:0;width:100%;height:100%}#cam .cd{position:absolute;inset:0;display:grid;place-items:center;font-size:120px;font-weight:800;color:#fff;text-shadow:0 4px 20px #000}#cam p{color:#fff;text-align:center;padding:12px 16px;font-weight:700}#cam .ct{display:flex;gap:10px;padding:0 14px calc(14px + env(safe-area-inset-bottom))}#cam .ct button{flex:1}
+[hidden]{display:none!important}
+@media(min-width:820px){.w{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:30px;align-items:start}.w>header{grid-column:1/-1}}
+</style></head><body><div class="w">
+<nav><a href="soins.html" style="display:inline-block;padding:9px 16px 9px 12px;border-radius:12px;background:#fff;color:var(--ink);font-weight:800;text-decoration:none">‹ Retour</a></nav>
+<header><h1>Avant / après</h1><p class="soft" id="st"></p></header>
+<section class="col"><div class="seg" id="sp"></div>
+<div class="duo"><button id="da"></button><button id="db"></button></div>
+<div class="row"><button class="sec" id="ra" style="flex:1">Refaire l'avant</button><button class="big" id="go" style="flex:1.5"></button></div>
+<div class="calc" id="ca"></div>
+<div class="cal"><div class="row"><button class="fl" id="wp" aria-label="Semaine d'avant">◀</button><b id="wt"></b><button class="fl" id="wn" aria-label="Semaine d'après">▶</button></div><div class="g7" id="wk"></div><p id="ws"></p></div></section>
+<section class="col" id="cs"><h2>Fais glisser pour comparer</h2><div class="cmp" id="cm"><img id="ib" alt="Après"><img id="ia" alt="Avant"><div class="l" id="ln"></div><span class="tag" style="left:10px" id="ta"></span><span class="tag" style="right:10px" id="tb"></span></div><div class="row"><select id="a" aria-label="Photo avant"></select><select id="b" aria-label="Photo après"></select></div><button class="sec" id="sv">Enregistrer cette comparaison</button></section>
+<section id="em" class="col"><p class="soft">Prends tes photos toujours pareil : même endroit, même lumière, peau propre et sèche. Elles restent dans ce téléphone.</p></section>
+</div>
+<div id="cam" hidden><div class="v"><div class="f"><video id="vi" playsinline muted autoplay></video><img class="gh" id="gh" alt="" hidden><svg id="co" viewBox="0 0 300 400" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 8" stroke-linecap="round"></svg><div class="cd" id="cd"></div></div></div><p id="cp"></p><div class="ct"><button class="sec" id="cx">Fermer</button><button class="big" id="cg">Prendre dans 5 s</button></div></div>
+<input type="file" accept="image/*" capture="user" id="fi" hidden>
+<script>
+const $=i=>document.getElementById(i),DAY=864e5;
+const POSE={face:['Visage','Face à toi, menton droit, cheveux attachés.','<ellipse cx="150" cy="185" rx="82" ry="112"/><path d="M112 290v38q-60 12-88 46M188 290v38q60 12 88 46M100 170h34M166 170h34"/>'],
+ profil:['Profil','Tourne la tête à gauche, regarde droit devant toi.','<path d="M190 82C130 62 88 100 88 160Q88 178 72 204Q66 214 84 218Q80 236 88 244Q84 262 92 276Q104 292 140 282L146 326Q90 340 64 376M212 262Q214 310 246 340M190 82C240 96 246 170 226 220"/><ellipse cx="184" cy="196" rx="13" ry="22"/>'],
+ cou:['Cou','Lève le menton, regarde le plafond.','<path d="M84 120C84 60 216 60 216 120C216 170 196 198 150 200C104 198 84 170 84 120ZM100 180L104 296Q50 312 18 360M200 180L196 296Q250 312 282 360M108 300Q150 322 192 300"/>']};
+const K=Object.keys(POSE),iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),dt=s=>new Date(s+'T12:00:00'),fr=s=>dt(s).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}),frj=s=>dt(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+let DB,ALL={},P='face',pos=50,URLS={};
+const open_=()=>new Promise((r,j)=>{const q=indexedDB.open('flemme-photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)});
+const put=(k,v)=>new Promise((r,j)=>{const t=DB.transaction('p','readwrite');t.objectStore('p').put(v,k);t.oncomplete=r;t.onerror=()=>j(t.error)});
+const load=()=>new Promise((r,j)=>{const o={},q=DB.transaction('p').objectStore('p').openCursor();q.onsuccess=()=>{const c=q.result;if(c){o[c.key]=c.value;c.continue()}else r(o)};q.onerror=()=>j(q.error)});
+const url=k=>URLS[k]||(URLS[k]=URL.createObjectURL(ALL[k]));
+// chaque photo : « 2026-12-25T21:30|face ». Avant = la première, Après = la plus récente.
+const today=()=>iso(new Date()),plus=(s,n)=>iso(new Date(dt(s).getTime()+n*DAY)),day=k=>k.slice(0,10),now=()=>{const d=new Date();return today()+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const dates=p=>[...new Set(Object.keys(ALL).filter(k=>k.endsWith('|'+p)).map(k=>k.split('|')[0]))].sort();
+const lib=(k,l)=>fr(day(k))+(l.filter(x=>day(x)===day(k)).length>1?' à '+k.slice(11).replace(':','h'):'');
+let SL='';
+function draw(){const d=dates(P),n=d.length,last=n&&day(d[n-1]),nx=last&&plus(last,14);
+ $('st').textContent=!n?'Prends ta photo de départ, avant de commencer.':n===1?'Ton avant est prêt. Reprends une photo quand tu veux, au mieux dans 2 semaines : '+frj(nx)+'.':'Prochaine photo conseillée : '+frj(nx)+'.';
+ $('sp').innerHTML=K.map(k=>`<button data-s="${k}" class="${k===P?'on':''}">${POSE[k][0]}</button>`).join('');
+ const card=(k,t)=>`<div class="im">${k?`<img src="${url(k+'|'+P)}" alt="${t}">`:`<svg viewBox="0 0 300 400" fill="none" stroke="#c98a73" stroke-width="7" stroke-linecap="round">${POSE[P][2]}</svg>`}</div><i>${t}</i>${k?'':'<em class="pl" style="font-style:normal">+</em>'}<span>${k?lib(k,d):'Prendre la photo'}</span>`;
+ $('da').innerHTML=card(d[0],'Avant');$('db').innerHTML=card(n>1?d[n-1]:'','Après');$('ra').hidden=!n;$('db').style.opacity=n?1:.45;
+ $('go').textContent=n?'📸 Photo après':'📸 Photo avant';
+ $('cs').hidden=n<2;if(n>1)sel();calc();week()}
+function sel(){const d=dates(P),o=d.map(x=>`<option value="${x}">${lib(x,d)}</option>`).join('');$('a').innerHTML=o;$('b').innerHTML=o;$('a').value=d[0];$('b').value=d[d.length-1];cmp()}
+function cmp(){const a=$('a').value,b=$('b').value,d=dates(P);$('ia').src=url(a+'|'+P);$('ib').src=url(b+'|'+P);$('ta').textContent=lib(a,d);$('tb').textContent=lib(b,d);slide(pos);calc()}
+function slide(x){pos=Math.max(0,Math.min(100,x));$('ia').style.clipPath=`inset(0 ${100-pos}% 0 0)`;$('ln').style.left=pos+'%'}
+const mv=e=>{const r=$('cm').getBoundingClientRect();slide((e.clientX-r.left)/r.width*100)};$('cm').onpointerdown=e=>{$('cm').setPointerCapture(e.pointerId);mv(e)};$('cm').onpointermove=e=>{if(e.buttons)mv(e)};
+$('sp').onclick=e=>{const b=e.target.closest('button');if(b){P=b.dataset.s;draw()}};$('a').onchange=$('b').onchange=cmp;
+// soins cochés : { "2026-12-25": "ms" } (m = matin, s = soir), partagé avec la routine
+let SO={};try{SO=JSON.parse(localStorage.getItem('flemme-soins')||'{}')}catch(e){}
+const keep=()=>{try{localStorage.setItem('flemme-soins',JSON.stringify(SO))}catch(e){}},nb=k=>(SO[k]||'').length;
+const lundi=s=>plus(s,-((dt(s).getDay()+6)%7));let W=lundi(today());
+// du jour de l'avant au jour de l'après (ou à aujourd'hui) : on compte tous les soins possibles, 2 par jour
+function calc(){const d=dates(P),two=d.length>1,f=Object.keys(SO).filter(nb).sort()[0],a=two?day($('a').value):d.length?day(d[0]):f||today(),b=two?day($('b').value):today(),[x,y]=a<b?[a,b]:[b,a];let n=0,t=0;for(let k=x;k<=y;k=plus(k,1)){t+=2;n+=nb(k)}const j=Math.round((dt(y)-dt(x))/DAY);
+ $('ca').innerHTML=`<div><b>${j}</b>jour${j>1?'s':''} ${two?'entre les deux':'depuis le début'}</div><div><b>${n}<small style="font-size:15px;font-weight:600"> / ${t}</small></b>soins faits</div><div><b>${Math.round(n/t*100)} %</b>de régularité</div>`}
+function week(){const td=today(),e=plus(W,6),m=x=>dt(x).toLocaleDateString('fr-FR',{month:'long'});$('wt').textContent='Du '+dt(W).getDate()+(m(W)!==m(e)?' '+m(W):'')+' au '+dt(e).getDate()+' '+m(e);$('wn').disabled=W>=lundi(td);let c=0,h='';
+ 'LMMJVSD'.split('').forEach((l,i)=>{const k=plus(W,i),v=SO[k]||'';c+=v.length;h+=`<div class="${k===td?'auj':''}">${l}<b>${dt(k).getDate()}</b>${[['m','☀️','matin'],['s','🌙','soir']].map(([q,g,n])=>`<button data-d="${k}" data-q="${q}" class="${v.includes(q)?'on':''}" ${k>td?'disabled':''} aria-label="${frj(k)}, ${n}" aria-pressed="${v.includes(q)}">${g}</button>`).join('')}</div>`});$('wk').innerHTML=h;
+ let r=0,k=nb(td)?td:plus(td,-1);while(nb(k)){r++;k=plus(k,-1)}$('ws').textContent=c+' soin'+(c>1?'s':'')+' sur 14 cette semaine'+(r>1?' · 🔥 '+r+' jours de suite':'')}
+$('wk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d,q=b.dataset.q,v=SO[d]||'';SO[d]=v.includes(q)?v.replace(q,''):'ms'.split('').filter(x=>x===q||v.includes(x)).join('');if(!SO[d])delete SO[d];keep();week();calc()};
+$('wp').onclick=()=>{W=plus(W,-7);week()};$('wn').onclick=()=>{W=plus(W,7);week()};
+// prise de vue
+let ST=null,Q=[],T=0;const stop=()=>{clearInterval(T);$('cd').textContent='';if(ST)ST.getTracks().forEach(t=>t.stop());ST=null;$('cam').hidden=true};
+function step(){if(!Q.length){stop();draw();return}const k=Q[0];$('co').innerHTML=POSE[k][2];$('cp').textContent=POSE[k][0]+' : '+POSE[k][1];const d=SL?[]:dates(k);$('gh').hidden=!d.length;if(d.length)$('gh').src=url(d[0]+'|'+k);$('cg').textContent='Prendre dans 5 s';$('cg').disabled=false}
+async function shoot(list){Q=list;try{ST=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1920},height:{ideal:1440}},audio:false});$('vi').srcObject=ST;$('cam').hidden=false;step()}catch(e){$('fi').click()}}
+async function save(src,w,h,flip){const k=Q[0],W=Math.min(w,h*.75),H=W/.75,c=document.createElement('canvas');c.width=1080;c.height=1440;const x=c.getContext('2d');if(flip){x.translate(1080,0);x.scale(-1,1)}x.drawImage(src,(w-W)/2,(h-H)/2,W,H,0,0,1080,1440);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9)),key=(SL||now())+'|'+k;SL='';await put(key,b);ALL[key]=b;if(URLS[key]){URL.revokeObjectURL(URLS[key]);delete URLS[key]}Q.shift()}
+$('cg').onclick=()=>{let n=5;$('cg').disabled=true;$('cd').textContent=n;T=setInterval(async()=>{n--;$('cd').textContent=n||'';if(!n){clearInterval(T);const v=$('vi');await save(v,v.videoWidth,v.videoHeight,true);step()}},1000)};
+$('cx').onclick=()=>{SL='';stop();draw()};
+$('fi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const i=await createImageBitmap(f,{imageOrientation:'from-image'});await save(i,i.width,i.height,false);draw()};
+$('go').onclick=()=>shoot([P]);$('da').onclick=()=>{if(!dates(P).length)shoot([P])};$('db').onclick=()=>{if(dates(P).length)shoot([P])};$('ra').onclick=()=>{SL=dates(P)[0];shoot([P])};
+$('sv').onclick=async()=>{const c=document.createElement('canvas');c.width=2160;c.height=1440;const x=c.getContext('2d');x.drawImage($('ia'),0,0,1080,1440);x.drawImage($('ib'),1080,0,1080,1440);x.font='bold 54px sans-serif';[[$('ta').textContent,40],[$('tb').textContent,1120]].forEach(([t,l])=>{x.fillStyle='#1c1f24cc';x.fillRect(l,1330,x.measureText(t).width+50,80);x.fillStyle='#fff';x.fillText(t,l+25,1388)});const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92)),f=new File([b],'avant-apres.jpg',{type:'image/jpeg'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='avant-apres.jpg';a.click()};
+(async()=>{try{DB=await open_();ALL=await load();navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){$('st').textContent="Ce navigateur ne peut pas garder les photos."}draw()})();
+</script></body></html>
