@@ -1,4 +1,4 @@
-const C='flemme-v6';
+const C='flemme-v7';
 const A=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-180.png',
 'img/reveil.webp','img/pont.webp','img/pont-une-jambe.webp','img/donkey-kick.webp','img/fire-hydrant.webp','img/abduction.webp','img/marche.webp','img/kinect.webp','img/pesee.webp','ocr/lire.js',
 'img/repas-matin.webp','img/repas-midi.webp','img/repas-gouter.webp','img/repas-soir.webp'];
