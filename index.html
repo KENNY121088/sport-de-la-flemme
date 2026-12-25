@@ -273,15 +273,15 @@ function routineHTML(i){
   const H=(S.p2.hab=S.p2.hab||{}),D=H[i]||{},pz=pause(i),fort=fortDuJour(today()),rest=/^Repos/.test(fort);
   const M=[['mmousse','Mousse nettoyante','Medicube capsules kojic. Sur peau mouillée, 1 minute, puis rince.','img/p-mousse.webp'],
    ['mser','Sérum kojic + niacinamide','Medicube en capsules. Quelques gouttes sur tout le visage.','img/p-serum.webp'],
-   ['myeux','Gel yeux','Une petite noisette autour des yeux, en tapotant.','👁️'],
-   ['mcrem','Crème capsule kojic','Sur le visage et le cou.','🧴'],
-   ['mspf','Crème solaire SPF 50','En DERNIER, toujours, même quand il fait gris.','☀️'],
+   ['myeux','Gel yeux','Une petite noisette autour des yeux, en tapotant.','img/p-yeux.webp'],
+   ['mcrem','Crème capsule kojic','Sur le visage et le cou.','img/p-capsule.webp'],
+   ['mspf','Crème solaire SPF 50','En DERNIER, toujours, même quand il fait gris.','img/p-spf.webp'],
    ['mperc','Cuisses : gel Percutaféine','2 minutes de massage, sur peau propre et sèche.','img/c-perc.webp']];
   const N=[['smousse','Mousse nettoyante','Medicube capsules kojic. Sur peau mouillée, 1 minute, puis rince.','img/p-mousse.webp'],
-   rest?null:['sfort','Produit fort : '+fort.replace(/\s*\(.*$/,''),'Le seul produit fort de ce soir'+(fort.indexOf('(')>0?' : '+fort.slice(fort.indexOf('(')+1,-1):'')+'.','⚡'],
+   rest?null:['sfort','Produit fort : '+fort.replace(/\s*\(.*$/,''),'Le seul produit fort de ce soir'+(fort.indexOf('(')>0?' : '+fort.slice(fort.indexOf('(')+1,-1):'')+'.',/rétinal/i.test(fort)?'img/p-retinal.webp':'img/p-tonique.webp'],
    ['sser','Sérum anti-âge NAD EGF','Le soir seulement, avant la crème.','img/p-nad.webp'],
-   ['syeux','Gel yeux','Une petite noisette autour des yeux, en tapotant.','👁️'],
-   ['screm','Crème capsule kojic','Sur le visage et le cou.','🧴'],
+   ['syeux','Gel yeux','Une petite noisette autour des yeux, en tapotant.','img/p-yeux.webp'],
+   ['screm','Crème capsule kojic','Sur le visage et le cou.','img/p-capsule.webp'],
    pz?null:['spalp','Cuisses : palper-rouler','5 minutes par cuisse avec l\'huile, à la main ou avec l\'appareil (niveau bas).','img/c-palp.webp'],
    ['scorps','Après la douche : lait Topicrem Mela','Cou, fesses et corps. Mercredi et samedi : pain exfoliant avant.','img/p-topicrem.webp']].filter(Boolean);
   const L=RT==='m'?M:N,done=L.filter(x=>D[x[0]]).length;
