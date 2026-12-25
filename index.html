@@ -47,7 +47,7 @@ nav.tabs button.on{color:var(--coral)}nav.tabs.five{grid-template-columns:repeat
 .ex b{display:block;margin-top:8px}.ex small{display:block;color:var(--soft);font-size:14px;line-height:1.35}
 .reps{font-weight:800;color:var(--coral);white-space:nowrap}
 .ex .tick{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:22px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-.ex .ph{aspect-ratio:4/3;border-radius:14px;background:linear-gradient(135deg,#ffd9cf,#ffe9b3);display:grid;place-items:center;font-size:48px;font-weight:800;color:var(--coral)}.ex.done .ph{filter:grayscale(.6)}.prg{background:#eef6f2;border-radius:18px;padding:12px 16px;margin-top:14px}.prg b{display:block;margin-bottom:4px}.prg ol{margin:4px 0 0;padding-left:20px}.ex.done img{filter:grayscale(.6) brightness(1.05)}.ex.done .tick{background:var(--green);color:#fff}
+.ex .ph{aspect-ratio:4/3;border-radius:14px;background:linear-gradient(135deg,#ffd9cf,#ffe9b3);display:grid;place-items:center;font-size:48px;font-weight:800;color:var(--coral)}.ex.done .ph{filter:grayscale(.6)}.step img.cimg{width:100%;border-radius:14px;margin:10px 0 0;display:block}.prg{background:#eef6f2;border-radius:18px;padding:12px 16px;margin-top:14px}.prg b{display:block;margin-bottom:4px}.prg ol{margin:4px 0 0;padding-left:20px}.ex.done img{filter:grayscale(.6) brightness(1.05)}.ex.done .tick{background:var(--green);color:#fff}
 .kl{margin:6px 0 0;padding-left:18px}.kl li{margin:4px 0}
 .dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:6px}
 .dot{height:44px;border-radius:12px;display:grid;place-items:center;font-size:13px;font-weight:700;background:#f6e6de;color:var(--soft)}
@@ -243,14 +243,14 @@ const cur=()=>PS()?S.p2:S;
 const TYPEX=()=>PS()?TYPEP:TYPE;
 const LAST=()=>PS()?1e9:20;
 const EXP={
- ech:['','Échauffement · 3 minutes','20 squats sans poids, 10 pas de fente de chaque côté, 15 ponts fessiers.'],
- gob:['','Squat gobelet','Haltère contre la poitrine à deux mains, pieds un peu plus larges que les hanches. Descends assise en arrière, dos droit, remonte en poussant sur les talons.'],
- rdl:['','Soulevé de terre roumain','Haltère devant les cuisses, jambes presque tendues. Pousse les fesses en arrière, dos droit, l\'haltère frôle les jambes. Remonte en serrant les fessiers.'],
- fen:['','Fente sur place','Un pied devant, un pied derrière, haltère contre la poitrine. Descends le genou arrière vers le sol, remonte. 12 répétitions par jambe.'],
+ ech:['p-ech','Échauffement · 3 minutes','20 squats sans poids, 10 pas de fente de chaque côté, 15 ponts fessiers.'],
+ gob:['p-squat','Squat gobelet','Haltère contre la poitrine à deux mains, pieds un peu plus larges que les hanches. Descends assise en arrière, dos droit, remonte en poussant sur les talons.'],
+ rdl:['p-rdl','Soulevé de terre roumain','Haltère devant les cuisses, jambes presque tendues. Pousse les fesses en arrière, dos droit, l\'haltère frôle les jambes. Remonte en serrant les fessiers.'],
+ fen:['p-fente','Fente sur place','Un pied devant, un pied derrière, haltère contre la poitrine. Descends le genou arrière vers le sol, remonte. 12 répétitions par jambe.'],
  pontp:['pont','Pont fessier avec poids','Allongée sur le tapis, genoux pliés, haltère posé sur le bassin. Monte les hanches en serrant les fessiers, tiens 1 seconde en haut, redescends doucement.'],
- pomp:['','Pompes sur les genoux','Mains sous les épaules, corps droit des genoux à la tête. Descends la poitrine vers le sol, remonte.'],
- row:['','Rowing à l\'haltère','Un genou et une main sur une chaise, dos plat. L\'autre main tire l\'haltère vers la hanche, coude près du corps. 12 répétitions par bras.'],
- gain:['','Gainage planche sur les genoux','Avant-bras au sol, corps droit des genoux à la tête, ventre serré. Tiens 20 secondes, 3 fois.']
+ pomp:['p-pompes','Pompes sur les genoux','Mains sous les épaules, corps droit des genoux à la tête. Descends la poitrine vers le sol, remonte.'],
+ row:['p-row','Rowing à l\'haltère','Un genou et une main sur une chaise, dos plat. L\'autre main tire l\'haltère vers la hanche, coude près du corps. 12 répétitions par bras.'],
+ gain:['p-gain','Gainage planche sur les genoux','Avant-bras au sol, corps droit des genoux à la tête, ventre serré. Tiens 20 secondes, 3 fois.']
 };
 const SEANCES={j:[['ech','3 min'],['gob','3 × 12'],['rdl','3 × 12'],['fen','3 × 12 / jambe'],['pontp','3 × 12']],
                h:[['pomp','3 × 12'],['row','3 × 12 / bras'],['gain','3 × 20 s']]};
@@ -273,14 +273,14 @@ function drawCare(){
   const dn=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],fd=[1,2,3,4,5,6,0].map(d=>'<li><b>'+dn[d]+' :</b> '+({0:'Repos, soins simples',1:FORT[1],2:FORT[2],3:'Repos, soins simples',4:FORT[1],5:FORT[2],6:'Repos, soins simples'})[d]+'</li>').join('');
   document.getElementById('v-care').innerHTML=
   '<div class="card"><h2>Cuisses : programme cellulite</h2><p class="soft" style="margin:4px 0 8px">Cycle : 3 semaines de palper-rouler tous les soirs, puis 1 semaine de pause, puis on recommence.</p><div class="alert '+(pz?'yel':'grn')+'" style="margin:0 0 10px">'+(pz?'Semaine 4 du cycle : pause du palper-rouler.':'Semaine '+(cw+1)+' du cycle sur 4 : palper-rouler tous les soirs.')+'</div>'+
-  '<div class="step"><b>Matin, sur peau propre et sèche</b>Gel Percutaféine (caféine 5 %) sur les cuisses, 2 minutes de massage pour le faire pénétrer. Pas sur une peau irritée ou abîmée.</div>'+
-  '<div class="step"><b>Soir, après la douche, peau tiède'+(pz?' (en pause cette semaine)':'')+'</b>Palper-rouler avec de l\'huile de noyau d\'abricot : 1 cuillère à café par cuisse. Pince la peau entre le pouce et les doigts, fais-la rouler du bas vers le haut de la cuisse. 5 minutes par cuisse : avant, côtés et arrière. Ça peut rougir un peu, c\'est normal. Jamais de douleur vive ni de bleus.</div>'+
+  '<div class="step"><b>Matin, sur peau propre et sèche</b>Gel Percutaféine (caféine 5 %) sur les cuisses, 2 minutes de massage pour le faire pénétrer. Pas sur une peau irritée ou abîmée.<img class="cimg" src="img/c-perc.webp" alt=""></div>'+
+  '<div class="step"><b>Soir, après la douche, peau tiède'+(pz?' (en pause cette semaine)':'')+'</b>Palper-rouler avec de l\'huile de noyau d\'abricot : 1 cuillère à café par cuisse. Pince la peau entre le pouce et les doigts, fais-la rouler du bas vers le haut de la cuisse. 5 minutes par cuisse : avant, côtés et arrière. Ça peut rougir un peu, c\'est normal. Jamais de douleur vive ni de bleus.'+(pz?'':'<img class="cimg" src="img/c-palp.webp" alt="">')+'</div>'+
   '<p class="soft" style="margin:8px 0 0">Avec la marche, l\'eau et la muscu : ce sont eux qui font le plus gros du travail.</p></div>'+
-  '<div class="card"><h2>Soins du visage</h2><div class="step"><b>Chaque matin</b><ol class="kl"><li>Mousse nettoyante kojic</li><li>Sérum kojic + niacinamide</li><li>Gel yeux</li><li>Crème capsule kojic</li><li><b>Crème solaire SPF 50 en dernier, toujours</b>, même quand il fait gris : les soins éclaircissants rendent la peau sensible au soleil.</li></ol></div>'+
-  '<div class="step"><b>Chaque soir</b><ol class="kl"><li>Mousse nettoyante</li><li>UN SEUL produit fort, selon le jour</li><li>Sérum</li><li>Gel yeux</li><li>Crème capsule</li></ol></div>'+
+  '<div class="card"><h2>Soins du visage</h2><div class="step"><b>Chaque matin</b><img class="cimg" src="img/c-matin.webp" alt=""><ol class="kl"><li>Mousse nettoyante kojic</li><li>Sérum kojic + niacinamide</li><li>Gel yeux</li><li>Crème capsule kojic</li><li><b>Crème solaire SPF 50 en dernier, toujours</b>, même quand il fait gris : les soins éclaircissants rendent la peau sensible au soleil.</li></ol></div>'+
+  '<div class="step"><b>Chaque soir</b><img class="cimg" src="img/c-soir.webp" alt=""><ol class="kl"><li>Mousse nettoyante</li><li>UN SEUL produit fort, selon le jour</li><li>Sérum</li><li>Gel yeux</li><li>Crème capsule</li></ol></div>'+
   '<div class="alert yel" style="margin:10px 0">Ce soir : '+fortDuJour(today())+'</div><b>Produits forts du soir</b><ul class="kl">'+fd+'</ul><p class="soft" style="margin:8px 0 0">Jamais rétinal et tonique glycolique le même soir.</p>'+
   '<div class="warn">Si ça pique ou brûle fort, rince et saute le produit fort 3 jours.</div></div>'+
-  '<div class="card"><h2>Corps et cou</h2><ul class="kl"><li><b>Mercredi et samedi, sous la douche :</b> pain exfoliant Topicrem Mela dans ton filet à savon, sur le corps (pas sur le visage).</li><li><b>Tous les jours après la douche :</b> lait Topicrem Mela sur le cou, les fesses et le corps.</li><li><b>Eau :</b> au moins 1,5 litre par jour.</li><li><b>Cure de Granions Veinomix Fort</b> pour la rétention d\'eau : 1 boîte pour commencer.</li></ul></div>';
+  '<div class="card"><h2>Corps et cou</h2><div class="step" style="margin:0 0 8px"><img class="cimg" src="img/c-cou.webp" alt=""></div><ul class="kl"><li><b>Mercredi et samedi, sous la douche :</b> pain exfoliant Topicrem Mela dans ton filet à savon, sur le corps (pas sur le visage).</li><li><b>Tous les jours après la douche :</b> lait Topicrem Mela sur le cou, les fesses et le corps.</li><li><b>Eau :</b> au moins 1,5 litre par jour.</li><li><b>Cure de Granions Veinomix Fort</b> pour la rétention d\'eau : 1 boîte pour commencer.</li></ul></div>';
 }
 const FOODP='<div class="card"><h2>Repas rapides, sans cuisiner</h2><p class="soft">Protéines à chaque repas. Objectif : 110 g par jour.</p><div class="step"><b>Matin</b>Skyr ou fromage blanc 0 % + 2 œufs durs déjà cuits</div><div class="step"><b>Midi</b>Sachet de riz micro-ondes + blanc de poulet en barquette + légumes surgelés micro-ondes</div><div class="step"><b>Goûter</b>Fromage blanc 0 %</div><div class="step"><b>Soir</b>Omelette de 3 œufs + jambon de dinde + salade en sachet, ou thon en boîte + lentilles en boîte</div><p class="soft" style="margin:10px 0 0">Protéines approximatives : œuf 6 g, pot de skyr 17 g, 150 g de poulet 38 g, boîte de thon 20 g.</p></div>';
 const FOOD0=document.getElementById('v-food').innerHTML;
