@@ -47,7 +47,7 @@ nav.tabs button.on{color:var(--coral)}nav.tabs.five{grid-template-columns:repeat
 .ex b{display:block;margin-top:8px}.ex small{display:block;color:var(--soft);font-size:14px;line-height:1.35}
 .reps{font-weight:800;color:var(--coral);white-space:nowrap}
 .ex .tick{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:22px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-.ex .ph{aspect-ratio:4/3;border-radius:14px;background:linear-gradient(135deg,#ffd9cf,#ffe9b3);display:grid;place-items:center;font-size:48px;font-weight:800;color:var(--coral)}.ex.done .ph{filter:grayscale(.6)}.step img.cimg{width:100%;border-radius:14px;margin:10px 0 0;display:block}.prg{background:#eef6f2;border-radius:18px;padding:12px 16px;margin-top:14px}.prg b{display:block;margin-bottom:4px}.prg ol{margin:4px 0 0;padding-left:20px}.ex.done img{filter:grayscale(.6) brightness(1.05)}.ex.done .tick{background:var(--green);color:#fff}
+.ex .ph{aspect-ratio:4/3;border-radius:14px;background:linear-gradient(135deg,#ffd9cf,#ffe9b3);display:grid;place-items:center;font-size:48px;font-weight:800;color:var(--coral)}.ex.done .ph{filter:grayscale(.6)}.step img.cimg{width:100%;border-radius:14px;margin:10px 0 0;display:block}.rtt{display:flex;gap:8px;margin:0 0 10px}.rtt button{flex:1;border:0;border-radius:14px;padding:12px;font:inherit;font-weight:800;background:#fff8f4;color:var(--soft)}.rtt button.on{background:var(--coral);color:#fff}.rtb{height:8px;border-radius:8px;background:#f1e3dc;margin:4px 0 10px;overflow:hidden}.rtb i{display:block;height:100%;background:var(--green)}.rt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:#fff8f4;border-radius:16px;padding:10px 12px;margin:8px 0;font:inherit;color:inherit}.rt .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:800}.rt .pi{flex:none;width:76px;height:76px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;font-size:38px}.rt .pi img{width:100%;height:100%;object-fit:cover;border-radius:0;margin:0}.rt .tx{flex:1;min-width:0}.rt .tx b{display:block;font-size:16px}.rt .tx em{display:block;font-style:normal;color:var(--soft);font-size:14px;margin-top:2px}.rt>i{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--coral);display:grid;place-items:center;font-style:normal;color:#fff}.rt.on{opacity:.6}.rt.on>i{background:var(--green);border-color:var(--green)}.rt.on .n{background:var(--green)}.rts{font-weight:800;margin:14px 0 2px;color:var(--soft)}.prg{background:#eef6f2;border-radius:18px;padding:12px 16px;margin-top:14px}.prg b{display:block;margin-bottom:4px}.prg ol{margin:4px 0 0;padding-left:20px}.ex.done img{filter:grayscale(.6) brightness(1.05)}.ex.done .tick{background:var(--green);color:#fff}
 .kl{margin:6px 0 0;padding-left:18px}.kl li{margin:4px 0}
 .dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:6px}
 .dot{height:44px;border-radius:12px;display:grid;place-items:center;font-size:13px;font-weight:700;background:#f6e6de;color:var(--soft)}
@@ -268,10 +268,32 @@ function habitsHTML(i){
   const H=(S.p2.hab=S.p2.hab||{}),D=H[i]||{};
   return '<div class="card"><h3>Habitudes du jour</h3><p class="soft" style="margin:2px 0 8px">Ce soir, produit fort du visage : <b>'+fortDuJour(today())+'</b></p>'+HABS.filter(h=>h[0]!=='palp'||!pause(i)).map(h=>'<button class="hab'+(D[h[0]]?' on':'')+'" data-hab="'+i+'-'+h[0]+'"><i>'+(D[h[0]]?'✓':'')+'</i><span>'+h[1]+'</span></button>').join('')+(pause(i)?'<p class="soft" style="margin:8px 0 0">Cette semaine : pause du palper-rouler.</p>':'')+'</div>';
 }
+let RT=new Date().getHours()<15?'m':'s';
+function routineHTML(i){
+  const H=(S.p2.hab=S.p2.hab||{}),D=H[i]||{},pz=pause(i),fort=fortDuJour(today()),rest=/^Repos/.test(fort);
+  const M=[['mmousse','Mousse nettoyante','Medicube capsules kojic. Sur peau mouillée, 1 minute, puis rince.','img/p-mousse.webp'],
+   ['mser','Sérum kojic + niacinamide','Medicube en capsules. Quelques gouttes sur tout le visage.','img/p-serum.webp'],
+   ['myeux','Gel yeux','Une petite noisette autour des yeux, en tapotant.','👁️'],
+   ['mcrem','Crème capsule kojic','Sur le visage et le cou.','🧴'],
+   ['mspf','Crème solaire SPF 50','En DERNIER, toujours, même quand il fait gris.','☀️'],
+   ['mperc','Cuisses : gel Percutaféine','2 minutes de massage, sur peau propre et sèche.','img/c-perc.webp']];
+  const N=[['smousse','Mousse nettoyante','Medicube capsules kojic. Sur peau mouillée, 1 minute, puis rince.','img/p-mousse.webp'],
+   rest?null:['sfort','Produit fort : '+fort.replace(/\s*\(.*$/,''),'Le seul produit fort de ce soir'+(fort.indexOf('(')>0?' : '+fort.slice(fort.indexOf('(')+1,-1):'')+'.','⚡'],
+   ['sser','Sérum anti-âge NAD EGF','Le soir seulement, avant la crème.','img/p-nad.webp'],
+   ['syeux','Gel yeux','Une petite noisette autour des yeux, en tapotant.','👁️'],
+   ['screm','Crème capsule kojic','Sur le visage et le cou.','🧴'],
+   pz?null:['spalp','Cuisses : palper-rouler','5 minutes par cuisse avec l\'huile, à la main ou avec l\'appareil (niveau bas).','img/c-palp.webp'],
+   ['scorps','Après la douche : lait Topicrem Mela','Cou, fesses et corps. Mercredi et samedi : pain exfoliant avant.','img/p-topicrem.webp']].filter(Boolean);
+  const L=RT==='m'?M:N,done=L.filter(x=>D[x[0]]).length;
+  return '<div class="card"><h2>Ma routine</h2><div class="rtt"><button data-rt="m" class="'+(RT==='m'?'on':'')+'">☀️ Matin</button><button data-rt="s" class="'+(RT==='s'?'on':'')+'">🌙 Soir</button></div>'+
+  '<div class="rtb"><i style="width:'+Math.round(100*done/L.length)+'%"></i></div><p class="soft" style="margin:0 0 4px">'+done+' sur '+L.length+' faites</p>'+
+  (RT==='s'&&rest?'<p class="soft" style="margin:0">Ce soir : repos, pas de produit fort.</p>':'')+
+  L.map((x,n)=>'<button class="rt'+(D[x[0]]?' on':'')+'" data-hab="'+i+'-'+x[0]+'"><b class="n">'+(n+1)+'</b><span class="pi">'+(x[3].indexOf('img/')===0?'<img src="'+x[3]+'" alt="">':x[3])+'</span><span class="tx"><b>'+x[1]+'</b><em>'+x[2]+'</em></span><i>'+(D[x[0]]?'✓':'')+'</i></button>').join('')+'</div>';
+}
 function drawCare(){
   const i=Math.max(0,dayIdx(today())),cw=cycleWeek(i),pz=cw===3;
   const dn=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],fd=[1,2,3,4,5,6,0].map(d=>'<li><b>'+dn[d]+' :</b> '+({0:'Repos, soins simples',1:FORT[1],2:FORT[2],3:'Repos, soins simples',4:FORT[1],5:FORT[2],6:'Repos, soins simples'})[d]+'</li>').join('');
-  document.getElementById('v-care').innerHTML=
+  document.getElementById('v-care').innerHTML=routineHTML(i)+
   '<div class="card"><h2>Cuisses : programme cellulite</h2><p class="soft" style="margin:4px 0 8px">Cycle : 3 semaines de palper-rouler tous les soirs, puis 1 semaine de pause, puis on recommence.</p><div class="alert '+(pz?'yel':'grn')+'" style="margin:0 0 10px">'+(pz?'Semaine 4 du cycle : pause du palper-rouler.':'Semaine '+(cw+1)+' du cycle sur 4 : palper-rouler tous les soirs.')+'</div>'+
   '<div class="step"><b>Matin, sur peau propre et sèche</b>Gel Percutaféine (caféine 5 %) sur les cuisses, 2 minutes de massage pour le faire pénétrer. Pas sur une peau irritée ou abîmée.<img class="cimg" src="img/c-perc.webp" alt=""></div>'+
   '<div class="step"><b>Soir, après la douche, peau tiède'+(pz?' (en pause cette semaine)':'')+'</b>Palper-rouler avec de l\'huile de noyau d\'abricot : 1 cuillère à café par cuisse. Pince la peau entre le pouce et les doigts, fais-la rouler du bas vers le haut de la cuisse. 5 minutes par cuisse : avant, côtés et arrière. Ça peut rougir un peu, c\'est normal. Jamais de douleur vive ni de bleus.'+(pz?'':'<img class="cimg" src="img/c-palp.webp" alt="">')+'</div>'+
@@ -413,6 +435,7 @@ function render(){const sb=document.getElementById('sub');if(sb)sb.textContent=P
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));if(b.dataset.v==='stats')drawChart();window.scrollTo(0,0)});
 document.addEventListener('click',e=>{
   const t=e.target;
+  const rb=t.closest&&t.closest('[data-rt]');if(rb){RT=rb.dataset.rt;drawCare();return}
   const hb=t.closest&&t.closest('[data-hab]');if(hb){const [hi,hk]=hb.dataset.hab.split('-'),H=(S.p2.hab=S.p2.hab||{});H[hi]=H[hi]||{};H[hi][hk]=!H[hi][hk];save();render();return}
   if(t.id==='dayDone'){const i=dayIdx(today()),D=cur().done;D[i]=!D[i];save();render();if(D[i])toast('Bravo ! Le canapé pleure 😤')}
   if(t.id==='goPeau'||(t.dataset&&t.dataset.prog)){S.prog=t.id==='goPeau'?'peau':t.dataset.prog;if(t.id==='goPeau')S.seenPeau=1;save();render();toast(PS()?'Programme : Peau ferme 2027':'Programme : Le sport de la flemme');document.getElementById('sub').textContent=PS()?'Peau ferme 2027 : jambes, fessiers et peau ferme.':'Ton programme fessiers + Kinect, jour par jour.'}
