@@ -17,8 +17,8 @@ select{font:inherit;font-weight:700;border:0;border-radius:13px;background:#fff;
 [hidden]{display:none!important}
 @media(min-width:820px){.w{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:30px;align-items:start}.w>header{grid-column:1/-1}}
 </style></head><body><div class="w">
-<nav><a href="soins.html" style="display:inline-block;padding:9px 16px 9px 12px;border-radius:12px;background:#fff;color:var(--ink);font-weight:800;text-decoration:none">‹ Retour</a></nav>
-<header><h1>Avant / après</h1><p class="soft" id="st"></p></header>
+<nav><a id="rt" href="soins.html" style="display:inline-block;padding:9px 16px 9px 12px;border-radius:12px;background:#fff;color:var(--ink);font-weight:800;text-decoration:none">‹ Retour</a></nav>
+<header><h1 id="h1">Avant / après</h1><p class="soft" id="st"></p></header>
 <section class="col"><div class="seg" id="sp"></div>
 <div class="duo"><button id="da"></button><button id="db"></button></div>
 <div class="row"><button class="sec" id="ra" style="flex:1">Refaire l'avant</button><button class="big" id="go" style="flex:1.5"></button></div>
@@ -30,12 +30,16 @@ select{font:inherit;font-weight:700;border:0;border-radius:13px;background:#fff;
 <div id="cam" hidden><div class="v"><div class="f"><video id="vi" playsinline muted autoplay></video><img class="gh" id="gh" alt="" hidden><svg id="co" viewBox="0 0 300 400" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 8" stroke-linecap="round"></svg><div class="cd" id="cd"></div></div></div><p id="cp"></p><div class="ct"><button class="sec" id="cx">Fermer</button><button class="big" id="cg">Prendre dans 5 s</button></div></div>
 <input type="file" accept="image/*" capture="user" id="fi" hidden>
 <script>
-const $=i=>document.getElementById(i),DAY=864e5;
-const POSE={face:['Visage','Face à toi, menton droit, cheveux attachés.','<ellipse cx="150" cy="185" rx="82" ry="112"/><path d="M112 290v38q-60 12-88 46M188 290v38q60 12 88 46M100 170h34M166 170h34"/>'],
+const $=i=>document.getElementById(i),DAY=864e5,CU=location.hash==='#cuisses';addEventListener('hashchange',()=>location.reload());
+if(CU){$('rt').href='cuisses.html';$('h1').textContent='Mes cuisses : avant / après';document.title='Mes cuisses, avant / après'}
+const JB='<path d="M58 62Q150 84 242 62M58 62Q36 170 64 276Q76 322 68 376M242 62Q264 170 236 276Q224 322 232 376M150 80Q148 180 138 276Q132 322 140 376M150 80Q152 180 162 276Q168 322 160 376';
+const POSE=CU?{cdev:['Devant','Debout, face au téléphone, jambes un peu écartées.',JB+'M84 296q18 18 38 0M178 296q18 18 38 0"/>'],
+ ccote:['Côté','Tourne-toi de côté, jambes droites.','<path d="M74 62Q150 84 222 62M74 62Q58 170 100 274Q92 300 108 322Q112 346 108 376M222 62Q236 176 190 280Q182 306 196 330Q202 352 196 376"/>'],
+ carr:['Arrière','Dos au téléphone, jambes un peu écartées.',JB+'M80 300q22 -10 44 0M176 300q22 -10 44 0"/>']}:{face:['Visage','Face à toi, menton droit, cheveux attachés.','<ellipse cx="150" cy="185" rx="82" ry="112"/><path d="M112 290v38q-60 12-88 46M188 290v38q60 12 88 46M100 170h34M166 170h34"/>'],
  profil:['Profil','Tourne la tête à gauche, regarde droit devant toi.','<path d="M190 82C130 62 88 100 88 160Q88 178 72 204Q66 214 84 218Q80 236 88 244Q84 262 92 276Q104 292 140 282L146 326Q90 340 64 376M212 262Q214 310 246 340M190 82C240 96 246 170 226 220"/><ellipse cx="184" cy="196" rx="13" ry="22"/>'],
  cou:['Cou','Lève le menton, regarde le plafond.','<path d="M84 120C84 60 216 60 216 120C216 170 196 198 150 200C104 198 84 170 84 120ZM100 180L104 296Q50 312 18 360M200 180L196 296Q250 312 282 360M108 300Q150 322 192 300"/>']};
 const K=Object.keys(POSE),iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),dt=s=>new Date(s+'T12:00:00'),fr=s=>dt(s).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}),frj=s=>dt(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
-let DB,ALL={},P='face',pos=50,URLS={};
+let DB,ALL={},P=CU?'cdev':'face',pos=50,URLS={};
 const open_=()=>new Promise((r,j)=>{const q=indexedDB.open('flemme-photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)});
 const put=(k,v)=>new Promise((r,j)=>{const t=DB.transaction('p','readwrite');t.objectStore('p').put(v,k);t.oncomplete=r;t.onerror=()=>j(t.error)});
 const load=()=>new Promise((r,j)=>{const o={},q=DB.transaction('p').objectStore('p').openCursor();q.onsuccess=()=>{const c=q.result;if(c){o[c.key]=c.value;c.continue()}else r(o)};q.onerror=()=>j(q.error)});
@@ -58,26 +62,28 @@ function slide(x){pos=Math.max(0,Math.min(100,x));$('ia').style.clipPath=`inset(
 const mv=e=>{const r=$('cm').getBoundingClientRect();slide((e.clientX-r.left)/r.width*100)};$('cm').onpointerdown=e=>{$('cm').setPointerCapture(e.pointerId);mv(e)};$('cm').onpointermove=e=>{if(e.buttons)mv(e)};
 $('sp').onclick=e=>{const b=e.target.closest('button');if(b){P=b.dataset.s;draw()}};$('a').onchange=$('b').onchange=cmp;
 // soins cochés : { "2026-12-25": "ms" } (m = matin, s = soir), partagé avec la routine
-let SO={};try{SO=JSON.parse(localStorage.getItem('flemme-soins')||'{}')}catch(e){}
-const keep=()=>{try{localStorage.setItem('flemme-soins',JSON.stringify(SO))}catch(e){}},nb=k=>(SO[k]||'').length;
+const CLE=CU?'flemme-cuisses':'flemme-soins',PJ=CU?1:2;let SO={},BR={};try{BR=JSON.parse(localStorage.getItem(CLE)||'{}');SO=CU?Object.fromEntries(Object.keys(BR).map(k=>[k,'s'])):BR}catch(e){}
+// cuisses : un soir par jour ; 1 = appareil (mardi, jeudi, samedi), 'g' = gel
+const keep=()=>{try{localStorage.setItem(CLE,JSON.stringify(CU?Object.fromEntries(Object.keys(SO).map(k=>[k,BR[k]||([2,4,6].includes(dt(k).getDay())?1:'g')])):SO))}catch(e){}},nb=k=>(SO[k]||'').length;
 const lundi=s=>plus(s,-((dt(s).getDay()+6)%7));let W=lundi(today());
 // du jour de l'avant au jour de l'après (ou à aujourd'hui) : on compte tous les soins possibles, 2 par jour
-function calc(){const d=dates(P),two=d.length>1,f=Object.keys(SO).filter(nb).sort()[0],a=two?day($('a').value):d.length?day(d[0]):f||today(),b=two?day($('b').value):today(),[x,y]=a<b?[a,b]:[b,a];let n=0,t=0;for(let k=x;k<=y;k=plus(k,1)){t+=2;n+=nb(k)}const j=Math.round((dt(y)-dt(x))/DAY);
+function calc(){const d=dates(P),two=d.length>1,f=Object.keys(SO).filter(nb).sort()[0],a=two?day($('a').value):d.length?day(d[0]):f||today(),b=two?day($('b').value):today(),[x,y]=a<b?[a,b]:[b,a];let n=0,t=0;for(let k=x;k<=y;k=plus(k,1)){t+=PJ;n+=nb(k)}const j=Math.round((dt(y)-dt(x))/DAY);
  $('ca').innerHTML=`<div><b>${j}</b>jour${j>1?'s':''} ${two?'entre les deux':'depuis le début'}</div><div><b>${n}<small style="font-size:15px;font-weight:600"> / ${t}</small></b>soins faits</div><div><b>${Math.round(n/t*100)} %</b>de régularité</div>`}
 function week(){const td=today(),e=plus(W,6),m=x=>dt(x).toLocaleDateString('fr-FR',{month:'long'});$('wt').textContent='Du '+dt(W).getDate()+(m(W)!==m(e)?' '+m(W):'')+' au '+dt(e).getDate()+' '+m(e);$('wn').disabled=W>=lundi(td);let c=0,h='';
- 'LMMJVSD'.split('').forEach((l,i)=>{const k=plus(W,i),v=SO[k]||'';c+=v.length;h+=`<div class="${k===td?'auj':''}">${l}<b>${dt(k).getDate()}</b>${[['m','☀️','matin'],['s','🌙','soir']].map(([q,g,n])=>`<button data-d="${k}" data-q="${q}" class="${v.includes(q)?'on':''}" ${k>td?'disabled':''} aria-label="${frj(k)}, ${n}" aria-pressed="${v.includes(q)}">${g}</button>`).join('')}</div>`});$('wk').innerHTML=h;
- let r=0,k=nb(td)?td:plus(td,-1);while(nb(k)){r++;k=plus(k,-1)}$('ws').textContent=c+' soin'+(c>1?'s':'')+' sur 14 cette semaine'+(r>1?' · 🔥 '+r+' jours de suite':'')}
+ 'LMMJVSD'.split('').forEach((l,i)=>{const k=plus(W,i),v=SO[k]||'';c+=v.length;h+=`<div class="${k===td?'auj':''}">${l}<b>${dt(k).getDate()}</b>${[['m','☀️','matin'],['s','🌙','soir']].slice(CU?1:0).map(([q,g,n])=>`<button data-d="${k}" data-q="${q}" class="${v.includes(q)?'on':''}" ${k>td?'disabled':''} aria-label="${frj(k)}, ${n}" aria-pressed="${v.includes(q)}">${g}</button>`).join('')}</div>`});$('wk').innerHTML=h;
+ let r=0,k=nb(td)?td:plus(td,-1);while(nb(k)){r++;k=plus(k,-1)}$('ws').textContent=c+(CU?' soir':' soin')+(c>1?'s':'')+' sur '+7*PJ+' cette semaine'+(r>1?' · 🔥 '+r+' jours de suite':'')}
 $('wk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d,q=b.dataset.q,v=SO[d]||'';SO[d]=v.includes(q)?v.replace(q,''):'ms'.split('').filter(x=>x===q||v.includes(x)).join('');if(!SO[d])delete SO[d];keep();week();calc()};
 $('wp').onclick=()=>{W=plus(W,-7);week()};$('wn').onclick=()=>{W=plus(W,7);week()};
 // prise de vue
-let ST=null,Q=[],T=0;const stop=()=>{clearInterval(T);$('cd').textContent='';if(ST)ST.getTracks().forEach(t=>t.stop());ST=null;$('cam').hidden=true};
-function step(){if(!Q.length){stop();draw();return}const k=Q[0];$('co').innerHTML=POSE[k][2];$('cp').textContent=POSE[k][0]+' : '+POSE[k][1];const d=SL?[]:dates(k);$('gh').hidden=!d.length;if(d.length)$('gh').src=url(d[0]+'|'+k);$('cg').textContent='Prendre dans 5 s';$('cg').disabled=false}
+const SEC=CU?10:5;let ST=null,Q=[],T=0;const stop=()=>{clearInterval(T);$('cd').textContent='';if(ST)ST.getTracks().forEach(t=>t.stop());ST=null;$('cam').hidden=true};
+function step(){if(!Q.length){stop();draw();return}const k=Q[0];$('co').innerHTML=POSE[k][2];$('cp').textContent=POSE[k][0]+' : '+POSE[k][1];const d=SL?[]:dates(k);$('gh').hidden=!d.length;if(d.length)$('gh').src=url(d[0]+'|'+k);$('cg').textContent='Photo dans '+SEC+'\u00a0s';$('cg').disabled=false}
 async function shoot(list){Q=list;try{ST=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1920},height:{ideal:1440}},audio:false});$('vi').srcObject=ST;$('cam').hidden=false;step()}catch(e){$('fi').click()}}
 async function save(src,w,h,flip){const k=Q[0],W=Math.min(w,h*.75),H=W/.75,c=document.createElement('canvas');c.width=1080;c.height=1440;const x=c.getContext('2d');if(flip){x.translate(1080,0);x.scale(-1,1)}x.drawImage(src,(w-W)/2,(h-H)/2,W,H,0,0,1080,1440);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9)),key=(SL||now())+'|'+k;SL='';await put(key,b);ALL[key]=b;if(URLS[key]){URL.revokeObjectURL(URLS[key]);delete URLS[key]}Q.shift()}
-$('cg').onclick=()=>{let n=5;$('cg').disabled=true;$('cd').textContent=n;T=setInterval(async()=>{n--;$('cd').textContent=n||'';if(!n){clearInterval(T);const v=$('vi');await save(v,v.videoWidth,v.videoHeight,true);step()}},1000)};
+$('cg').onclick=()=>{let n=SEC;$('cg').disabled=true;$('cd').textContent=n;T=setInterval(async()=>{n--;$('cd').textContent=n||'';if(!n){clearInterval(T);const v=$('vi');await save(v,v.videoWidth,v.videoHeight,true);step()}},1000)};
 $('cx').onclick=()=>{SL='';stop();draw()};
 $('fi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const i=await createImageBitmap(f,{imageOrientation:'from-image'});await save(i,i.width,i.height,false);draw()};
 $('go').onclick=()=>shoot([P]);$('da').onclick=()=>{if(!dates(P).length)shoot([P])};$('db').onclick=()=>{if(dates(P).length)shoot([P])};$('ra').onclick=()=>{SL=dates(P)[0];shoot([P])};
 $('sv').onclick=async()=>{const c=document.createElement('canvas');c.width=2160;c.height=1440;const x=c.getContext('2d');x.drawImage($('ia'),0,0,1080,1440);x.drawImage($('ib'),1080,0,1080,1440);x.font='bold 54px sans-serif';[[$('ta').textContent,40],[$('tb').textContent,1120]].forEach(([t,l])=>{x.fillStyle='#1c1f24cc';x.fillRect(l,1330,x.measureText(t).width+50,80);x.fillStyle='#fff';x.fillText(t,l+25,1388)});const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92)),f=new File([b],'avant-apres.jpg',{type:'image/jpeg'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='avant-apres.jpg';a.click()};
+if(CU)$('em').firstElementChild.textContent='Pose ton téléphone debout, à hauteur de tes cuisses, et recule : tu as 10 secondes. Toujours le même endroit, la même lumière, le même short. Tes photos restent dans ce téléphone.';
 (async()=>{try{DB=await open_();ALL=await load();navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){$('st').textContent="Ce navigateur ne peut pas garder les photos."}draw()})();
 </script></body></html>

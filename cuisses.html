@@ -30,11 +30,12 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible{o
 <div class="seg k" id="ks"><button data-j="1" aria-label="Lundi">L</button><button data-j="2" aria-label="Mardi">M</button><button data-j="3" aria-label="Mercredi">M</button><button data-j="4" aria-label="Jeudi">J</button><button data-j="5" aria-label="Vendredi">V</button><button data-j="6" aria-label="Samedi">S</button><button data-j="0" aria-label="Dimanche">D</button></div>
 <button id="go">▶ Commencer<small id="gs"></small></button>
 <div class="cal"><div class="row"><button class="fl" id="wp" aria-label="Semaine d'avant">◀</button><b id="wt"></b><button class="fl" id="wx" aria-label="Semaine d'après">▶</button></div><div class="g7" id="wk"></div><p id="ws"></p></div>
+<a class="lien" id="ph" href="suivi.html#cuisses" style="margin:0">📸 Mes photos avant / après</a>
 <p class="wn" id="wn"></p>
 </div>
 <script>
 const SEULE=!!window.IMC,R_=n=>SEULE?IMC[n]:n==='main'?'img/r/v-main4.webp':'img/c/'+n+'.webp',$=i=>document.getElementById(i);
-document.querySelectorAll('[data-r]').forEach(e=>e.setAttribute('href',R_(e.dataset.r)));if(SEULE){$('rt').hidden=true;$('st').style.gridRow='1/14'}let MODE='r';
+document.querySelectorAll('[data-r]').forEach(e=>e.setAttribute('href',R_(e.dataset.r)));if(SEULE){$('rt').hidden=$('ph').hidden=true;$('st').style.gridRow='1/14'}let MODE='r';
 const NZ=['','devant','côté','arrière'],DZ=120,DH=6,CY=[5,8,5],CT=18;
 // 8 étapes : huile, devant, côté, arrière, pour chaque cuisse
 let GEL=false,FINI=false,day=0;const DG_=30,VENT=[2,4,6],NJ=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
