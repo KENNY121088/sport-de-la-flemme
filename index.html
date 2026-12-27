@@ -25,6 +25,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 .top h1{font-size:clamp(26px,5vw,40px);font-weight:800}
 .top p{margin:4px 0 0;opacity:.95}
 main{max-width:1200px;margin:0 auto;padding:18px max(4vw,14px) calc(96px + env(safe-area-inset-bottom))}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}.pg button{border:0;border-radius:18px;padding:12px 6px;min-height:66px;background:#fff;color:var(--soft);font:inherit;font-weight:800;font-size:18px;line-height:1.2;cursor:pointer}.pg small{display:block;font-weight:600;font-size:13.5px;margin-top:2px}.pg small{pointer-events:none}.pg .on{background:var(--coral);color:#fff}main:has(#v-care.on) .pg{display:none}
 .view{display:none}.view.on{display:block}
 .card{background:var(--card);border-radius:22px;box-shadow:0 10px 30px -18px rgba(120,50,20,.35);padding:clamp(16px,3vw,26px);margin-bottom:16px}
 .soft{color:var(--soft)}
@@ -121,6 +122,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td{padding:8px 4px;bord
 </nav>
 
 <main>
+  <div class="pg" id="pg" role="group" aria-label="Choisis ton programme"><button data-prog="flemme">🛋️ La flemme<small>Fessiers + Kinect</small></button><button data-prog="peau">💪 Peau ferme<small>Muscu à la maison</small></button></div>
   <section class="view on" id="v-today"></section>
   <section class="view" id="v-prog"></section>
   <section class="view" id="v-stats"></section>
@@ -244,19 +246,26 @@ const TYPEX=()=>PS()?TYPEP:TYPE;
 const LAST=()=>PS()?1e9:20;
 const EXP={
  ech:['p-ech','Échauffement · 3 minutes','20 squats sans poids, 10 pas de fente de chaque côté, 15 ponts fessiers.'],
- gob:['p-squat','Squat gobelet','Haltère contre la poitrine à deux mains, pieds un peu plus larges que les hanches. Descends assise en arrière, dos droit, remonte en poussant sur les talons.'],
- rdl:['p-rdl','Soulevé de terre roumain','Haltère devant les cuisses, jambes presque tendues. Pousse les fesses en arrière, dos droit, l\'haltère frôle les jambes. Remonte en serrant les fessiers.'],
- fen:['p-fente','Fente sur place','Un pied devant, un pied derrière, haltère contre la poitrine. Descends le genou arrière vers le sol, remonte. 12 répétitions par jambe.'],
- pontp:['pont','Pont fessier avec poids','Allongée sur le tapis, genoux pliés, haltère posé sur le bassin. Monte les hanches en serrant les fessiers, tiens 1 seconde en haut, redescends doucement.'],
+ gob:['p-squat','Squat gobelet','Kettlebell contre la poitrine à deux mains, pieds un peu plus larges que les hanches. Descends assise en arrière, dos droit, remonte en poussant sur les talons.'],
+ rdl:['p-rdl','Soulevé de terre roumain','Kettlebell devant les cuisses, jambes presque tendues. Pousse les fesses en arrière, dos droit, la kettlebell frôle les jambes. Remonte en serrant les fessiers.'],
+ fen:['p-fente','Fente sur place','Un pied devant, un pied derrière, kettlebell contre la poitrine. Descends le genou arrière vers le sol, remonte. 12 répétitions par jambe. La première semaine, sans poids.'],
+ pontp:['pont','Pont fessier avec poids','Allongée sur le tapis, genoux pliés, kettlebell posée sur une serviette, sur le bassin. Monte les hanches en serrant les fessiers, tiens 1 seconde en haut, redescends doucement.'],
  pomp:['p-pompes','Pompes sur les genoux','Mains sous les épaules, corps droit des genoux à la tête. Descends la poitrine vers le sol, remonte.'],
- row:['p-row','Rowing à l\'haltère','Un genou et une main sur une chaise, dos plat. L\'autre main tire l\'haltère vers la hanche, coude près du corps. 12 répétitions par bras.'],
- gain:['p-gain','Gainage planche sur les genoux','Avant-bras au sol, corps droit des genoux à la tête, ventre serré. Tiens 20 secondes, 3 fois.']
+ row:['p-row','Rowing à la kettlebell','Un genou et une main sur une chaise, dos plat. L\'autre main tire la kettlebell vers la hanche, coude près du corps. 12 répétitions par bras.'],
+ gain:['p-gain','Gainage planche sur les genoux','Avant-bras au sol, corps droit des genoux à la tête, ventre serré. Tiens 20 secondes, 3 fois.'],
+ mar:['marche','Marche rapide','Sur ton tapis de course ou dehors. Un peu essoufflée, mais tu peux encore parler. Si c\'est trop, commence par 10 minutes.'],
+ opp:['','Bras et jambe opposés','Sur le dos, bras vers le plafond, genoux pliés au-dessus des hanches. Allonge un bras derrière toi et la jambe opposée devant, reviens, change de côté. Le bas du dos reste collé au tapis.'],
+ cot:['','Planche sur le côté, genoux pliés','Sur un avant-bras, coude sous l\'épaule, genoux pliés. Décolle les hanches et tiens, sans bloquer ta respiration. Puis l\'autre côté.'],
+ bas:['','Bassin enroulé','Sur le dos, genoux au-dessus des hanches. Souffle et décolle doucement les fesses de quelques centimètres, puis redescends lentement, sans élan.']
 };
 const SEANCES={j:[['ech','3 min'],['gob','3 × 12'],['rdl','3 × 12'],['fen','3 × 12 / jambe'],['pontp','3 × 12']],
-               h:[['pomp','3 × 12'],['row','3 × 12 / bras'],['gain','3 × 20 s']]};
-const PNOM={j:'Jambes et fessiers',m:'Marche',h:'Haut du corps',r:'Repos et marche tranquille'};
+               h:[['pomp','3 × 12'],['row','3 × 12 / bras'],['gain','3 × 20 s']],
+               v:[['opp','3 × 8 / côté'],['cot','3 × 15 s / côté'],['bas','3 × 10']]};
+const MJ=[1,2,3,5,6]; // marche : mardi, mercredi, jeudi, samedi, dimanche
+const LISTP=i=>{const p=((i%7)+7)%7,t=TYPEP[p],M=[['mar','30 min']];return t==='m'?[...M,...SEANCES.v]:t==='r'?[]:MJ.includes(p)?[...SEANCES[t],...M]:SEANCES[t]};
+const PNOM={j:'Jambes et fessiers',m:'Marche et ventre',h:'Haut du corps',r:'Marche tranquille'};
 const PROGRESSION='<div class="prg"><b>Quand les 3 séries de 12 deviennent faciles</b>On passe au niveau suivant, un seul changement à la fois :<ol><li><b>Niveau 2 :</b> descendre plus lentement (3 secondes pour descendre).</li><li><b>Niveau 3 :</b> passer à une jambe à la fois (soulevé de terre sur une jambe, fente avec le pied arrière sur le canapé).</li><li><b>Niveau 4 :</b> ajouter un sac à dos rempli de bouteilles d\'eau.</li></ol></div><p class="soft" style="margin:10px 0 0">Dos droit, respire, arrête si tu as une douleur vive.</p>';
-const exList=i=>PS()?(SEANCES[TYPEP[((i%7)+7)%7]]||[]):info(i).wk.ex;
+const exList=i=>PS()?LISTP(i):info(i).wk.ex;
 const LVP=[[0,'Flemme en pause','Le canapé garde ta place.'],[3,'Premiers muscles','Ça commence à bosser.'],[7,'Une semaine solide','Le rythme s\'installe.'],[14,'Deux semaines de fer','Tu es régulière !'],[28,'Un mois ferme','Tout se resserre doucement.'],[50,'Peau en acier','Le gras s\'en va, le muscle reste.'],[80,'Machine de guerre','Rien ne t\'arrête.'],[120,'Légende 2027','Tu as tenu toute l\'année.']];
 
 const HABS=[['marche','Marche faite'],['eau','Eau bue : au moins 1,5 litre'],['prot','Protéines à chaque repas (objectif : 110 g par jour)'],['matin','Soins du matin faits (avec SPF 50)'],['soir','Soins du soir faits'],['perc','Cuisses ce soir : Percutaféine'],['palp','Cuisses ce soir : huile + appareil'],['rat','Pas de séance sautée sans la rattraper dans la semaine']];
@@ -267,17 +276,17 @@ const FORT=['Repos, soins simples','Rétinal (Celimax Retinal Shot)','Tonique gl
 const fortDuJour=d=>({0:'Repos, soins simples',1:FORT[1],2:FORT[2],3:'Repos, soins simples',4:FORT[1],5:FORT[2],6:'Repos, soins simples'})[d.getDay()];
 function habitsHTML(i){
   const H=(S.p2.hab=S.p2.hab||{}),D=H[i]||{};
-  return '<div class="card"><h3>Habitudes du jour</h3><p class="soft" style="margin:2px 0 8px">Ce soir, produit fort du visage : <b>'+fortDuJour(today())+'</b></p>'+HABS.filter(h=>h[0]!==(VENTJ()?'perc':'palp')).map(h=>'<button class="hab'+(D[h[0]]?' on':'')+'" data-hab="'+i+'-'+h[0]+'"><i>'+(D[h[0]]?'✓':'')+'</i><span>'+h[1]+'</span></button>').join('')+'</div>';
+  return '<div class="card"><h3>Habitudes du jour</h3><p class="soft" style="margin:2px 0 8px">Ce soir, produit fort du visage : <b>'+fortDuJour(today())+'</b></p>'+HABS.filter(h=>h[0]!=='marche'&&h[0]!==(VENTJ()?'perc':'palp')).map(h=>'<button class="hab'+(D[h[0]]?' on':'')+'" data-hab="'+i+'-'+h[0]+'"><i>'+(D[h[0]]?'✓':'')+'</i><span>'+h[1]+'</span></button>').join('')+'</div>';
 }
 let RT=new Date().getHours()<15?'m':'s';
 function routineHTML(i){
   const H=(S.p2.hab=S.p2.hab||{}),D=H[i]||{},pz=pause(i),fort=fortDuJour(today()),rest=/^Repos/.test(fort);
-  const M=[['mmousse','Mousse nettoyante','Medicube capsules kojic. Sur peau mouillée, 1 minute, puis rince.','img/p-mousse.webp'],
+  const M=[['mmousse','Mousse nettoyante','Medicube capsules kojic. Sur peau mouillée, 20 secondes, puis rince.','img/p-mousse.webp'],
    ['mser','Sérum kojic + niacinamide','Medicube en capsules. Quelques gouttes sur tout le visage.','img/p-serum.webp'],
    ['myeux','Gel yeux','Une petite noisette autour des yeux, en tapotant.','img/p-yeux.webp'],
    ['mcrem','Crème capsule kojic','Sur le visage et le cou.','img/p-capsule.webp'],
    ['mspf','Crème solaire SPF 50','En DERNIER, toujours, même quand il fait gris.','img/p-spf.webp']];
-  const N=[['smousse','Mousse nettoyante','Medicube capsules kojic. Sur peau mouillée, 1 minute, puis rince.','img/p-mousse.webp'],
+  const N=[['smousse','Mousse nettoyante','Medicube capsules kojic. Sur peau mouillée, 20 secondes, puis rince.','img/p-mousse.webp'],
    rest?null:['sfort','Produit fort : '+fort.replace(/\s*\(.*$/,''),'Le seul produit fort de ce soir'+(fort.indexOf('(')>0?' : '+fort.slice(fort.indexOf('(')+1,-1):'')+'.',/rétinal/i.test(fort)?'img/p-retinal.webp':'img/p-tonique.webp'],
    ['sser','Sérum anti-âge NAD EGF','Le soir seulement, avant la crème.','img/p-nad.webp'],
    ['syeux','Gel yeux','Une petite noisette autour des yeux, en tapotant.','img/p-yeux.webp'],
@@ -302,7 +311,7 @@ function drawCare(){
   '<div class="warn">Si ça pique ou brûle fort, rince et saute le produit fort 3 jours.</div></div>'+
   '<div class="card"><h2>Corps et cou</h2><div class="step" style="margin:0 0 8px"><img class="cimg" src="img/c-cou.webp" alt=""></div><ul class="kl"><li><b>Mercredi et samedi, sous la douche :</b> pain exfoliant Topicrem Mela dans ton filet à savon, sur le corps (pas sur le visage).</li><li><b>Tous les jours après la douche :</b> lait Topicrem Mela sur le cou, les fesses et le corps.</li><li><b>Eau :</b> au moins 1,5 litre par jour.</li><li><b>Cure de Granions Veinomix Fort</b> pour la rétention d\'eau : 1 boîte pour commencer.</li></ul></div>';
 }
-const FOODP='<div class="card"><h2>Repas rapides, sans cuisiner</h2><p class="soft">Protéines à chaque repas. Objectif : 110 g par jour.</p><div class="step"><b>Matin</b>Skyr ou fromage blanc 0 % + 2 œufs durs déjà cuits</div><div class="step"><b>Midi</b>Sachet de riz micro-ondes + blanc de poulet en barquette + légumes surgelés micro-ondes</div><div class="step"><b>Goûter</b>Fromage blanc 0 %</div><div class="step"><b>Soir</b>Omelette de 3 œufs + jambon de dinde + salade en sachet, ou thon en boîte + lentilles en boîte</div><p class="soft" style="margin:10px 0 0">Protéines approximatives : œuf 6 g, pot de skyr 17 g, 150 g de poulet 38 g, boîte de thon 20 g.</p></div>';
+const FOODP='<div class="card"><h2>Repas rapides, sans cuisiner</h2><p class="soft">Protéines à chaque repas. Objectif : 110 g par jour.</p><div class="step"><b>Matin</b>Fromage blanc 0 % + 2 œufs durs déjà cuits</div><div class="step"><b>Midi</b>Sachet de riz micro-ondes + blanc de poulet en barquette + légumes surgelés micro-ondes</div><div class="step"><b>Goûter</b>Fromage blanc 0 %</div><div class="step"><b>Soir</b>Omelette de 3 œufs + jambon de dinde + salade en sachet, ou thon en boîte + lentilles en boîte</div><p class="soft" style="margin:10px 0 0">Protéines approximatives : œuf 6 g, 200 g de fromage blanc 15 g, 150 g de poulet 38 g, boîte de thon 20 g.</p></div>';
 const FOOD0=document.getElementById('v-food').innerHTML;
 function measHTML(){
   const M=(S.meas=S.meas||[]),L=[...M].sort((a,b)=>a.d<b.d?1:-1);
@@ -324,7 +333,7 @@ const BADGES0=[['Premier pas','1 séance faite',()=>doneCount()>=1],['3 jours d\
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)}
 
 const nType=t=>Object.keys(S.p2.done).filter(k=>S.p2.done[k]&&TYPEP[k%7]===t).length;
-const BADGESP=[['Premier pas','1 jour coché',()=>doneCount()>=1],['3 jours d\'affilée','Série de 3',()=>streak()>=3],['Semaine 1 bouclée','7 jours cochés',()=>[0,1,2,3,4,5,6].every(i=>S.p2.done[i])],['Jambes d\'acier','10 séances jambes et fessiers',()=>nType('j')>=10],['Marcheuse','10 jours de marche',()=>nType('m')>=10],['−2 kg','Depuis la 1re pesée',()=>kgLost()>=2],['−5 kg','Depuis la 1re pesée',()=>kgLost()>=5],['Un mois ferme','28 jours cochés',()=>doneCount()>=28]];
+const BADGESP=[['Premier pas','1 jour coché',()=>doneCount()>=1],['3 jours d\'affilée','Série de 3',()=>streak()>=3],['Semaine 1 bouclée','7 jours cochés',()=>[0,1,2,3,4,5,6].every(i=>S.p2.done[i])],['Jambes d\'acier','10 séances jambes et fessiers',()=>nType('j')>=10],['Marcheuse','10 jours de marche',()=>Object.keys(S.p2.done).filter(k=>S.p2.done[k]&&MJ.includes(k%7)).length>=10],['−2 kg','Depuis la 1re pesée',()=>kgLost()>=2],['−5 kg','Depuis la 1re pesée',()=>kgLost()>=5],['Un mois ferme','28 jours cochés',()=>doneCount()>=28]];
 const badges=()=>PS()?BADGESP:BADGES0;
 function alerts(i){
   const out=[];const h=new Date().getHours();
@@ -343,13 +352,13 @@ function alerts(i){
 
 function sessionHTMLP(i){
   const t=TYPEP[((i%7)+7)%7];
-  if(t==='j'||t==='h'){
-    const L=SEANCES[t],pre=t==='h'?'<div class="alert yel" style="margin:0 0 12px">⚖️ Pèse-toi d\'abord, à jeun, puis fais ta séance.</div>':'';
-    return '<div class="card">'+pre+'<h2>Séance '+PNOM[t].toLowerCase()+'</h2><p class="soft" style="margin:4px 0 12px">Environ 25 min · 1 min de repos entre les séries · touche ✓ quand un exercice est fait</p><div class="exg">'+
-      L.map(([k,r],n)=>{const e=EXP[k],id=i+'-'+k,d=cur().ex[id];return '<div class="ex'+(d?' done':'')+'">'+(e[0]?'<img src="img/'+e[0]+'.webp" alt="">':'<div class="ph">'+(n+1)+'</div>')+'<button class="tick" data-ex="'+id+'" aria-label="Exercice fait">✓</button><b>'+e[1]+'</b><small>'+e[2]+'</small><span class="reps">'+r+'</span></div>'}).join('')+'</div>'+PROGRESSION+'</div>';
+  if(t!=='r'){
+    const L=LISTP(i),pre=t==='h'?'<div class="alert yel" style="margin:0 0 12px">⚖️ Pèse-toi d\'abord, à jeun, puis fais ta séance.</div>':'';
+    return '<div class="card">'+pre+'<h2>Séance '+PNOM[t].toLowerCase()+'</h2><p class="soft" style="margin:4px 0 12px">'+(t==='m'?'30 min de marche + 10 min de ventre':(t==='h'?'Environ 15 min':'Environ 25 min')+(L.some(x=>x[0]==='mar')?' + 30 min de marche':''))+' · 1 min de repos entre les séries · touche ✓ quand un exercice est fait</p><div class="exg">'+
+      L.map(([k,r],n)=>{const e=EXP[k],id=i+'-'+k,d=cur().ex[id];return '<div class="ex'+(d?' done':'')+'">'+(e[0]?'<img src="img/'+e[0]+'.webp" alt="">':'<div class="ph">'+(n+1)+'</div>')+'<button class="tick" data-ex="'+id+'" aria-label="Exercice fait">✓</button><b>'+e[1]+'</b><small>'+e[2]+'</small><span class="reps">'+r+'</span></div>'}).join('')+'</div>'+(t==='m'?'<p class="soft" style="margin:12px 0 0">Les abdos tiennent le ventre, la marche aide à perdre le gras. Si le bas du dos se décolle ou fait mal, fais le mouvement plus petit ou arrête.</p>':PROGRESSION)+'</div>';
   }
   const rest=t==='r';
-  return '<div class="card"><div class="grid2" style="align-items:center"><img src="img/marche.webp" alt="" style="width:100%;border-radius:18px;aspect-ratio:4/3;object-fit:cover"><div><h2>'+(rest?'Repos et marche tranquille':'Marche')+'</h2><p class="big" style="color:var(--coral);margin:8px 0">'+(rest?'À ton rythme':'30 min minimum')+'</p><p>'+(rest?'Une petite marche tranquille, sans forcer.':'À bon rythme : tu peux parler mais pas chanter.')+'</p><p class="soft">'+(rest?'Le repos fait partie du programme : les muscles se construisent maintenant.':'Pas de muscu deux jours de suite sur les mêmes muscles : ils se construisent pendant le repos.')+'</p></div></div></div>';
+  return '<div class="card"><div class="grid2" style="align-items:center"><img src="img/marche.webp" alt="" style="width:100%;border-radius:18px;aspect-ratio:4/3;object-fit:cover"><div><h2>'+(rest?'Marche tranquille':'Marche')+'</h2><p class="big" style="color:var(--coral);margin:8px 0">'+(rest?'30 min, à ton rythme':'30 min minimum')+'</p><p>'+(rest?'Une petite marche tranquille, sans forcer.':'À bon rythme : tu peux parler mais pas chanter.')+'</p><p class="soft">'+(rest?'Le repos fait partie du programme : les muscles se construisent maintenant.':'Pas de muscu deux jours de suite sur les mêmes muscles : ils se construisent pendant le repos.')+'</p></div></div></div>';
 }
 function sessionHTML(i){
   if(PS())return sessionHTMLP(i);
@@ -372,7 +381,7 @@ function drawToday(){
     const f=info(i),d=!!cur().done[i];
     h+='<div class="card"><p class="soft" style="margin:0">'+fr(t)+' · Semaine '+(f.w+1)+(PS()?' · Peau ferme 2027 · Jour '+(i+1):' · '+f.wk.t+' · Jour '+(i+1)+'/21')+'</p>'+
       '<div class="row" style="justify-content:space-between;margin-top:10px"><h2 style="font-size:clamp(24px,4vw,34px)">'+(PS()?PNOM[f.t]:(f.t==='f'?'Fessiers + marche':f.t==='k'?'Kinect':'Repos actif'))+'</h2>'+
-      '<button class="btn'+(d?' alt':'')+'" id="dayDone">'+(d?'Fait ✓ (annuler)':(PS()&&(f.t==='m'||f.t==='r')?'J\'ai fait ma marche':'J\'ai fait ma séance'))+'</button></div></div>'+sessionHTML(i)+(PS()?habitsHTML(i):'');
+      '<button class="btn'+(d?' alt':'')+'" id="dayDone">'+(d?'Fait ✓ (annuler)':(PS()&&f.t==='r'?'J\'ai fait ma marche':'J\'ai fait ma séance'))+'</button></div></div>'+sessionHTML(i)+(PS()?habitsHTML(i):'');
   }else{
     const n=i<0?0:(PS()?7:20);h+=sessionHTML(n).replace('<div class="card">','<div class="card"><p class="soft">Aperçu du jour '+(n+1)+'</p>');
   }
@@ -381,9 +390,9 @@ function drawToday(){
 
 function drawProgP(){
   const ti=dayIdx(today()),D=S.p2.done,cw=Math.max(0,Math.floor(ti/7)),N=Math.max(4,Math.min(52,cw+2)),nm=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
-  let h='<div class="card"><h2>Peau ferme 2027</h2><p class="soft" style="margin:4px 0 12px">Perdre du gras en gardant le muscle, pour que la peau reste ferme (cuisses, fessiers, ventre). Début le '+fr(parse(S.p2.start))+'. Matériel : un haltère de 10 kg, un tapis, des bouteilles d\'eau.</p><div class="grid2"><div><h3>Ta semaine type</h3><ul class="kl"><li><b>Lundi :</b> Jambes et fessiers (25 min)</li><li><b>Mardi :</b> Marche (30 min minimum)</li><li><b>Mercredi :</b> Jambes et fessiers</li><li><b>Jeudi :</b> Marche</li><li><b>Vendredi :</b> Jambes et fessiers</li><li><b>Samedi :</b> Pesée à jeun, puis Haut du corps</li><li><b>Dimanche :</b> Repos et marche tranquille</li></ul></div><div><h3>Jambes et fessiers</h3><ul class="kl">'+SEANCES.j.map(([k,r])=>'<li>'+EXP[k][1]+' : <span class="reps">'+r+'</span></li>').join('')+'</ul><h3 style="margin-top:12px">Haut du corps</h3><ul class="kl">'+SEANCES.h.map(([k,r])=>'<li>'+EXP[k][1]+' : <span class="reps">'+r+'</span></li>').join('')+'</ul></div></div>'+PROGRESSION+'</div>';
+  let h='<div class="card"><h2>Peau ferme 2027</h2><p class="soft" style="margin:4px 0 12px">Perdre du gras en gardant le muscle, pour que la peau reste ferme (cuisses, fessiers, ventre). Début le '+fr(parse(S.p2.start))+'. Matériel : ta kettlebell de 10 kg, ton tapis de sol et ton tapis de course.</p><div class="grid2"><div><h3>Ta semaine type</h3><ul class="kl"><li><b>Lundi :</b> Jambes et fessiers (25 min)</li><li><b>Mardi :</b> Marche (30 min) + ventre</li><li><b>Mercredi :</b> Jambes et fessiers + marche</li><li><b>Jeudi :</b> Marche (30 min) + ventre</li><li><b>Vendredi :</b> Jambes et fessiers</li><li><b>Samedi :</b> Pesée à jeun, haut du corps + marche</li><li><b>Dimanche :</b> Marche tranquille</li></ul></div><div><h3>Jambes et fessiers</h3><ul class="kl">'+SEANCES.j.map(([k,r])=>'<li>'+EXP[k][1]+' : <span class="reps">'+r+'</span></li>').join('')+'</ul><h3 style="margin-top:12px">Haut du corps</h3><ul class="kl">'+SEANCES.h.map(([k,r])=>'<li>'+EXP[k][1]+' : <span class="reps">'+r+'</span></li>').join('')+'</ul><h3 style="margin-top:12px">Ventre</h3><ul class="kl">'+SEANCES.v.map(([k,r])=>'<li>'+EXP[k][1]+' : <span class="reps">'+r+'</span></li>').join('')+'</ul></div></div>'+PROGRESSION+'</div>';
   for(let wi=0;wi<N;wi++){
-    h+='<div class="card"><h2>Semaine '+(wi+1)+'</h2><p class="soft" style="margin:4px 0 12px">Du '+fr(addD(parse(S.p2.start),wi*7))+' au '+fr(addD(parse(S.p2.start),wi*7+6))+'</p><div class="dots">'+TYPEP.map((t,p)=>{const i=wi*7+p,c=D[i]?'ok':(i<ti&&t!=='r'?'miss':t);return '<div class="dot '+c+(i===ti?' today':'')+'">'+nm[p]+'</div>'}).join('')+'</div><p class="soft" style="font-size:14px;margin:0">Rose : jambes et fessiers · Bleu : marche · Violet : haut du corps · Gris : repos · Vert : fait</p></div>';
+    h+='<div class="card"><h2>Semaine '+(wi+1)+'</h2><p class="soft" style="margin:4px 0 12px">Du '+fr(addD(parse(S.p2.start),wi*7))+' au '+fr(addD(parse(S.p2.start),wi*7+6))+'</p><div class="dots">'+TYPEP.map((t,p)=>{const i=wi*7+p,c=D[i]?'ok':(i<ti&&t!=='r'?'miss':t);return '<div class="dot '+c+(i===ti?' today':'')+'">'+nm[p]+'</div>'}).join('')+'</div><p class="soft" style="font-size:14px;margin:0">Rose : jambes et fessiers · Bleu : marche et ventre · Violet : haut du corps · Gris : marche tranquille · Vert : fait</p></div>';
   }
   document.getElementById('v-prog').innerHTML=h;
 }
@@ -410,7 +419,7 @@ function drawStats(){
   '<form class="row" id="wf" style="margin-top:8px"><input type="date" id="wd" value="'+iso(today())+'" aria-label="Date"><input type="number" id="wk" step="0.1" min="30" max="300" placeholder="Poids en kg" aria-label="Poids en kg"><button class="btn">Ajouter</button></form></div></div>'+
   (PS()?measHTML():'')+'<div class="card"><h3>Badges</h3><div class="badges" style="margin-top:10px">'+badges().map(b=>'<div class="bd'+(b[2]()?' got':'')+'"><b>'+(b[2]()?'★ ':'☆ ')+b[0]+'</b>'+b[1]+'</div>').join('')+'</div></div>'+
   '<div class="grid2"><div class="card"><h3>Historique des pesées</h3><table>'+w.slice().reverse().map(x=>'<tr><td>'+(x.p?'<img class="th" src="'+x.p+'" alt="Photo de la balance" data-ph="'+x.d+'">':'')+parse(x.d).toLocaleDateString('fr-FR')+'</td><td class="n">'+x.kg+' kg</td><td class="n"><button class="btn ghost" data-del="'+x.d+'" style="padding:4px 12px;min-height:36px">Suppr.</button></td></tr>').join('')+'</table></div>'+
-  '<div class="card"><h3>Réglages</h3><p class="soft" style="margin-bottom:6px">Programme en cours</p><div class="row" style="margin-bottom:14px"><button class="btn'+(PS()?' ghost':'')+'" data-prog="flemme">Le sport de la flemme</button><button class="btn'+(PS()?'':' ghost')+'" data-prog="peau">Peau ferme 2027</button></div><p class="soft">Date de début du programme (toujours calée sur un lundi)</p><div class="row"><input type="date" id="sd" value="'+cur().start+'"><button class="btn alt" id="sdb">Enregistrer</button></div>'+
+  '<div class="card"><h3>Réglages</h3><p class="soft">Date de début du programme (toujours calée sur un lundi)</p><div class="row"><input type="date" id="sd" value="'+cur().start+'"><button class="btn alt" id="sdb">Enregistrer</button></div>'+
   '<p class="soft" style="margin-top:18px">Alertes sur ton téléphone, même quand l\'appli est fermée.</p><div class="row"><button class="btn alt" id="notifBtn">Activer les notifications</button></div><div id="codeBox" hidden style="margin-top:12px"><p class="soft" style="margin:0 0 6px">Dernière étape : touche « Copier le code » et envoie-le à Claude (une seule fois).</p><textarea id="codeTxt" readonly aria-label="Code des notifications" style="width:100%;min-height:90px;border:2px solid var(--line);border-radius:14px;padding:10px;font-size:13px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="codeCopy">Copier le code</button><button class="btn ghost" id="codeClose">Fermer</button></div></div>'+
   '<p class="soft" style="margin-top:18px">Tes données restent sur ce téléphone.</p><div class="row"><button class="btn ghost" id="exp">Copier une sauvegarde</button><button class="btn ghost" id="rst">Relancer le programme</button></div></div></div>';
   drawChart();notifState();
@@ -429,14 +438,14 @@ function drawChart(){
    '<text x="'+p.l+'" y="'+(H-6)+'" font-size="12" fill="#5b5f66">'+parse(w[0].d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+'</text><text x="'+(Wd-p.r)+'" y="'+(H-6)+'" font-size="12" text-anchor="end" fill="#5b5f66">'+parse(w[w.length-1].d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+'</text>';
 }
 
-function render(){const sb=document.getElementById('sub');if(sb)sb.textContent=PS()?'Peau ferme 2027 : jambes, fessiers et peau ferme.':'Ton programme fessiers + Kinect, jour par jour.';const nv=document.getElementById('nav'),nc=document.getElementById('navCare');if(nc){nc.style.display='';nv.classList.add('five')}document.getElementById('v-food').innerHTML=PS()?FOODP:FOOD0;drawCare();drawToday();drawProg();drawStats()}
+function render(){document.querySelectorAll('#pg button').forEach(b=>{const o=b.dataset.prog===(PS()?'peau':'flemme');b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});const sb=document.getElementById('sub');if(sb)sb.textContent=PS()?'Peau ferme 2027 : jambes, fessiers et peau ferme.':'Ton programme fessiers + Kinect, jour par jour.';const nv=document.getElementById('nav'),nc=document.getElementById('navCare');if(nc){nc.style.display='';nv.classList.add('five')}document.getElementById('v-food').innerHTML=PS()?FOODP:FOOD0;drawCare();drawToday();drawProg();drawStats()}
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));if(b.dataset.v==='stats')drawChart();window.scrollTo(0,0)});
 document.addEventListener('click',e=>{
   const t=e.target;
   const rb=t.closest&&t.closest('[data-rt]');if(rb){RT=rb.dataset.rt;drawCare();return}
   const hb=t.closest&&t.closest('[data-hab]');if(hb){const [hi,hk]=hb.dataset.hab.split('-'),H=(S.p2.hab=S.p2.hab||{});H[hi]=H[hi]||{};H[hi][hk]=!H[hi][hk];save();render();return}
   if(t.id==='dayDone'){const i=dayIdx(today()),D=cur().done;D[i]=!D[i];save();render();if(D[i])toast('Bravo ! Le canapé pleure 😤')}
-  if(t.id==='goPeau'||(t.dataset&&t.dataset.prog)){S.prog=t.id==='goPeau'?'peau':t.dataset.prog;if(t.id==='goPeau')S.seenPeau=1;save();render();toast(PS()?'Programme : Peau ferme 2027':'Programme : Le sport de la flemme');document.getElementById('sub').textContent=PS()?'Peau ferme 2027 : jambes, fessiers et peau ferme.':'Ton programme fessiers + Kinect, jour par jour.'}
+  if(t.id==='goPeau'||(t.dataset&&t.dataset.prog)){S.prog=t.id==='goPeau'?'peau':t.dataset.prog;if(t.id==='goPeau')S.seenPeau=1;save();render();scrollTo(0,0);toast(PS()?'Programme : Peau ferme 2027':'Programme : Le sport de la flemme');document.getElementById('sub').textContent=PS()?'Peau ferme 2027 : jambes, fessiers et peau ferme.':'Ton programme fessiers + Kinect, jour par jour.'}
   if(t.dataset&&t.dataset.ex){const C=cur(),id=t.dataset.ex;C.ex[id]=!C.ex[id];const i=+id.split('-')[0];const all=exList(i).every(([k])=>C.ex[i+'-'+k]);if(all&&!C.done[i]){C.done[i]=true;toast('Séance complète, cochée automatiquement !')}save();render()}
   if(t.dataset&&t.dataset.ph){const w=S.weights.find(x=>x.d===t.dataset.ph);if(w&&w.p){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:20;display:flex;align-items:center;justify-content:center;padding:16px';o.innerHTML='<img src="'+w.p+'" style="max-width:100%;max-height:100%;border-radius:16px">';o.onclick=()=>o.remove();document.body.appendChild(o)}}
   if(t.dataset&&t.dataset.del){S.weights=S.weights.filter(x=>x.d!==t.dataset.del);save();drawStats()}
