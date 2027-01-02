@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible{o
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7ede6"/><stop offset="1" stop-color="#ecdccf"/></linearGradient>
 <mask id="dt" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="440"><g id="dtp" fill="#fff"></g></mask><mask id="tr" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="440"><g id="trp" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path opacity=".35"/><path opacity=".5"/><path/></g></mask>
-</defs>
+<linearGradient id="apg" x1="0" x2="1"><stop offset="0" stop-color="#eccbc0"/><stop offset=".45" stop-color="#f8e4dc"/><stop offset="1" stop-color="#e3bdb1"/></linearGradient><radialGradient id="apr" cx=".4" cy=".35"><stop offset="0" stop-color="#fdeee8"/><stop offset=".7" stop-color="#f3d8ce"/><stop offset="1" stop-color="#e5bfb3"/></radialGradient></defs>
 <rect width="360" height="420" fill="url(#bg)"/>
 <g id="draw"><image id="eo" data-r="v-ouvert" x="16" y="32.200" width="326.400" height="435.200" preserveAspectRatio="none"/><image id="ec" data-r="v-ferme" x="16" y="32.200" width="326.400" height="435.200" preserveAspectRatio="none" style="display:none"/></g>
 <g id="fx"><g id="wet"></g><g id="top"></g><image id="tow" style="display:none"/><g id="hand" style="display:none"></g></g>
@@ -56,6 +56,9 @@ const MOUSSE={i:'mousse',n:'Mousse nettoyante Medicube',q:'1 noisette',sc:[
  sc('Rince bien',"Le visage et le cou, jusqu'à ce qu'il n'y ait plus de mousse.",4,'rinse',{libre:1}),
  sc('Sèche en tapotant',"Un essuie-tout propre, ou à l'air libre. Tu tapotes, tu ne frottes pas.",4,'towel',{libre:1})]};
 const seche=s=>Object.assign({},MOUSSE,{sc:MOUSSE.sc.concat([s])});
+// l'appareil rose d'Action (Sovaé) : le dimanche soir, puis aussi le mercredi après 4 semaines de routine. Jamais un soir de produit fort
+const APP=()=>day===0||(day===3&&PRET());
+const secheA=s=>{const m=seche(s);return Object.assign({},m,{n:'Mousse + appareil rose',sc:m.sc.map((c,i)=>i===2?sc('Passe ton appareil rose',"Réglage le plus doux, en grands cercles, sans appuyer. 20 secondes. Pas sur les paupières.",13,'foam',{min:1/3,app:1,w:"Il masse et décolle la saleté à ta place. Mais il frotte aussi : trop souvent, il irrite et peut laisser des taches. C'est pour ça que c'est le dimanche, sans produit fort. Si ça pique, tu continues avec les doigts."}):c.fx==='foam'?Object.assign({},c,{s:'Avec les doigts, pas avec l\'appareil. Menton levé, tout doucement.'}):c.fx==='rinse'?Object.assign({},c,{s:"Le visage et le cou. Rince aussi la tête de l'appareil, et laisse-la sécher à l'air."}):c)})};
 const YEUX={i:'yeux',k:'yeu',n:'Gel yeux Medicube',q:'1 grain de riz par œil',path:EYE,w:22,sc:[DOSE('yeu','Un grain de riz par œil','Sur le bout du doigt.','Le contour des yeux est tout petit. Trop de gel coule dans l\'œil et pique.'),
  sc('Un petit point sous chaque œil',"Sur l'os, pas au ras des cils.",4,'dabs'),
  sc('Tapote doucement','Regarde vers le haut. Index et majeur collés, du coin du nez vers la tempe.',7,'tap'),go('Pas besoin que ça sèche.')]};
@@ -87,7 +90,7 @@ const MAT=[seche(go('Peau un peu humide, c\'est bien pour le sérum.')),SER('ser
 const NAD=SER('nad','nad','Sérum NAD EGF Medicube'),FIN=CREME(sc('Visage terminé','Tu peux passer aux cuisses et au corps.',4,'fin'));
 const PRET=()=>{try{const o=JSON.parse(localStorage.getItem('flemme-soins')||'{}'),d=Object.keys(o).sort();return d.length>0&&Date.now()-new Date(d[0]+'T00:00:00')>=28*864e5&&Object.values(o).join('').length>=20}catch(e){return false}};
 const ROUGE=()=>PRET()?PEEL:Object.assign({},PEEL,{sc:PEEL.sc.map((c,i)=>i?c:Object.assign({},c,{s:'Seulement après 4 semaines de routine. Avant, le vendredi, fais le soin du mardi.'}))});
-const SOI=k=>k==='p'?[seche(wait('1 minute','La peau doit être bien sèche avant le produit fort.')),ROUGE(),FIN]:[k==='0'?seche(go('Ce soir, pas de produit fort.')):seche(wait('1 minute','La peau doit être bien sèche avant le produit fort.')),...(k==='r'?[RET]:k==='t'?[TON]:[]),NAD,YEUX,FIN];
+const SOI=k=>k==='p'?[seche(wait('1 minute','La peau doit être bien sèche avant le produit fort.')),ROUGE(),FIN]:[k==='0'?(APP()?secheA:seche)(go('Ce soir, pas de produit fort.')):seche(wait('1 minute','La peau doit être bien sèche avant le produit fort.')),...(k==='r'?[RET]:k==='t'?[TON]:[]),NAD,YEUX,FIN];
 let q=new URLSearchParams(location.search),day=new Date().getDay(),M=q.get('m')||(new Date().getHours()<15?'m':'s'),K=['0','r','t','0','r','p','0'][day],L,I=+q.get('e')||0,S=0,T=0,play=false,E_=1;
 const clamp=x=>Math.max(0,Math.min(1,x)),ez=x=>x*x*(3-2*x);
 const probe=document.createElementNS('http://www.w3.org/2000/svg','path');
@@ -102,6 +105,8 @@ const avoid=o=>{const g=(c,w)=>`<g fill="none" stroke="${c}" stroke-width="${w}"
 // calques photo permanents : on ne change que leur opacité et leur masque
 const LAY={};let FACE=FACE0;const setLay=()=>{const w=$('wet'),g=G();w.innerHTML='';FACE=FACE0.map(d=>d.replace(/([\d.]+) ([\d.]+)/g,(_,a,b)=>a+' '+(203+(b-203)*g.sy).toFixed(1)));$('v').setAttribute('viewBox',g.vb);['eo','ec'].forEach(i=>{const e=$(i);e.setAttribute('x',g.x);e.setAttribute('y',g.y);e.setAttribute('width',g.w);e.setAttribute('height',g.h)});['v-haut','v-cou','v-cou_mousse','v-eau','v-mousse',...'cou_cre_s cou_spf_s cou_cre_d cou_spf_d ton_s ret_s nad_s ser_s yeu_s cre_s spf_s peel_s ret_d nad_d ser_d yeu_d cre_d spf_d'.split(' ').map(k=>'v-'+k)].forEach(n=>{if(!PACK&&/^v-(haut|cou)/.test(n))return;const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=`<image href="${R_(n)}" x="${G().x}" y="${G().y}" width="${G().w}" height="${G().h}" preserveAspectRatio="none"/>`;g.style.display='none';w.appendChild(g);LAY[n]=g});
  $('hand').innerHTML=[0,1].map(i=>`<g id="h${i}"><image class="co" href="${R_('v-coton')}" x="-31" y="-34" width="62" height="62"/><image class="m4" href="${R_('v-main4')}" x="-95" y="-43" width="155.500" height="426"/><image class="m1" href="${R_('v-main1')}" x="-46.300" y="-24" width="126.700" height="426"/><image class="m7" href="${R_('v-main8')}" x="-68.500" y="-24" width="141" height="426"/></g>`).join('');$('tow').setAttribute('href',R_('v-serviette'))};setLay();
+// l'appareil vu de dos : les picots touchent la peau
+const APPA=(x,y,q)=>`<g transform="translate(${x+Math.sin(q*900)*.7} ${y+Math.cos(q*700)*.7}) rotate(${(Math.max(-1,Math.min(1,(180-x)/45))*34).toFixed(1)})"><path d="M-17 30C-15 62 -23 96 -22 150Q-22 166 0 166Q22 166 22 150C23 96 15 62 17 30Z" fill="url(#apg)"/><path d="M-22 146Q0 154 22 146V152Q21 166 0 166Q-21 166 -22 152Z" fill="#c98f7c"/><circle r="36" fill="#dba99b"/><circle r="34" cy="-1" fill="url(#apr)"/><circle cy="72" r="7.500" fill="none" stroke="#dcaea1" stroke-width="1.800"/><path d="M0 68.500V72.500" stroke="#dcaea1" stroke-width="1.800" stroke-linecap="round"/></g>`;
 let used;const show=(n,o,m)=>{const g=LAY['v-'+n];if(!g||o<=0)return;used.add('v-'+n);g.style.display='';g.setAttribute('opacity',Math.min(1,o));m?g.setAttribute('mask',m):g.removeAttribute('mask')};
 const ZF=[[134,232],[136,184],[158,158],[202,158],[224,184],[226,232],[216,270],[180,290],[144,270],[180,226]],ZC=[[146,322],[180,328],[214,322],[180,312]],TR=1.300,CI={};
 const circ=(cou,g)=>{const key=cou+'|'+g.sy;if(CI[key])return CI[key];const Z=cou?ZC:ZF.map(z=>[z[0],203+(z[1]-203)*g.sy]),n=Z.length,rx=cou?17:21,ry=cou?20:24,N=n*30,A=[];for(let j=0;j<=N;j++){const u=j/N*n,i=Math.min(n-1,Math.floor(u)),f=ez(clamp((u-i-.55)/.45)),a=Z[i],b=Z[Math.min(n-1,i+1)],t=-2.2+u*TR*2*Math.PI;A.push([a[0]+(b[0]-a[0])*f+Math.cos(t)*rx,a[1]+(b[1]-a[1])*f+Math.sin(t)*ry])}return CI[key]=A};
@@ -125,7 +130,7 @@ function draw(){const s=L[I],c=s.sc[S],D=dur(c),p=clamp(T/D),q1=T/c.d,a1=clamp(q
  if(fx==='water'){shut=1;show('eau',ez(clamp(q1*1.6)));t=drops(q1)}
  const mc=LAY['v-cou_mousse']&&PACK&&PACK.img['v-cou_mousse'];
  if(fx==='foam'&&c.cou){const k=clamp(q1),w=turn(CC,k<1?k:q1%1);trail('M110 120L250 120L110 165L250 165L110 210L250 210L110 252L250 252'+w[3],62);show('cou_mousse',1,k<1?'url(#tr)':'');H=one(w)}
- else if(fx==='foam'){shut=1;const k=clamp(q1),w=turn(CC,k<1?k:q1%1);show('eau',1);if(k<1)trail(w[3],62);show('mousse',1,k<1?'url(#tr)':'');H=one(w)}
+ else if(fx==='foam'){shut=1;const k=clamp(q1),w=turn(CC,k<1?k:q1%1);show('eau',1);if(k<1)trail(w[3],62);show('mousse',1,k<1?'url(#tr)':'');if(c.app)t=APPA(w[0],w[1],q1);else H=one(w)}
  if(fx==='rinse'&&X==='peel'){const o=1-ez(clamp(q1*1.2));show('peel_s',o);shut=o<=0;if(shut)show('eau',1);t=drops(q1)}
  else if(fx==='rinse'&&mc){show('cou',1);show('cou_mousse',1-ez(clamp(q1*1.2)));t=drops(q1)}
  else if(fx==='rinse'){shut=1;show('eau',1);show('mousse',1-ez(clamp(q1*1.2)));t=drops(q1)}
@@ -155,7 +160,7 @@ function draw(){const s=L[I],c=s.sc[S],D=dur(c),p=clamp(T/D),q1=T/c.d,a1=clamp(q
  $('top').innerHTML=t;$('ui').innerHTML=u;$('eo').style.display=shut?'none':'';$('ec').style.display=shut?'':'none';
  document.querySelectorAll('#ba b').forEach((b,i)=>b.style.width=(i<S?100:i>S?0:(c.libre?a1:p)*100)+'%')}
 function coche(){window.COCHE&&COCHE(M)}
-function info(){const s=L[I],c=s.sc[S];if(c.fx==='fin'&&play&&MODE==='r')coche();$('n').textContent='Étape '+(I+1)+' sur '+L.length;$('nm').textContent=s.n;$('t').textContent=c.t;const li=c.libre&&MODE==='r';$('nx').textContent=li?"C'est fait ✓":'Après ▶';$('nx').classList.toggle('ok',!!li);$('s').textContent=c.s;$('y').innerHTML='<b>Pourquoi ?</b> '+c.w;$('pi').src=R_(c.fx==='pip'?s.i+'-o':s.i);$('pi').alt=s.n;
+function info(){const s=L[I],c=s.sc[S];if(c.fx==='fin'&&play&&MODE==='r')coche();$('n').textContent='Étape '+(I+1)+' sur '+L.length;$('nm').textContent=s.n;$('t').textContent=c.t;const li=c.libre&&MODE==='r';$('nx').textContent=li?"C'est fait ✓":'Après ▶';$('nx').classList.toggle('ok',!!li);$('s').textContent=c.s;$('y').innerHTML='<b>Pourquoi ?</b> '+c.w;$('pi').src=R_(c.app?'appareil':c.fx==='pip'?s.i+'-o':s.i);$('pi').alt=s.n;
  $('ba').innerHTML=s.sc.map(()=>'<i><b></b></i>').join('');document.querySelectorAll('#li button').forEach((b,i)=>{b.classList.toggle('on',i===I)});const o=$('li').children[I];if(o)$('li').scrollLeft=o.offsetLeft-$('li').offsetLeft-90;draw();if(typeof AC!=='undefined')say(vkey(),AC&&DG&&AC.currentTime-DG<1?DL:.15)}
 function build(){L=(M==='m'?MAT:SOI(K)).map(s=>Object.assign({},s,{sc:s.sc.filter(has)}));if(I>=L.length)I=0;document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===M));document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===MODE));document.querySelectorAll('[data-j]').forEach(b=>b.classList.toggle('on',+b.dataset.j===day));$('ks').hidden=M==='m';
  $('li').innerHTML=L.map((s,i)=>`<button data-i="${i}" aria-label="Étape ${i+1} : ${s.n}"><img src="${R_(s.i)}" alt=""><b>${i+1}</b></button>`).join('');S=0;T=0;info()}

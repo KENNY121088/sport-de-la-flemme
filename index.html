@@ -293,6 +293,7 @@ function routineHTML(i){
    ['screm','Crème capsule kojic','Sur le visage et le cou.','img/p-capsule.webp'],
    VENTJ()?['spalp','Cuisses : huile + appareil','12 minutes en tout, niveau 1. Touche « Faire mes cuisses ».','img/c/p-app.webp']:['sperc','Cuisses : Percutaféine','3 minutes en tout, sur peau propre et sèche. Pas d\'appareil ce soir.','img/c/p-gel.webp'],
    ['scorps','Après la douche : lait Topicrem Mela','Cou, fesses et corps. Mercredi et samedi : pain exfoliant avant.','img/p-topicrem.webp']].filter(Boolean);
+  if(new Date().getDay()===0)N[0][2]='Medicube capsules kojic. Ce soir avec ton appareil rose, réglage doux, 20 secondes, puis rince.';
   const L=RT==='m'?M:N,done=L.filter(x=>D[x[0]]).length;
   return '<div class="card"><h2>Ma routine</h2><div class="rtt"><button data-rt="m" class="'+(RT==='m'?'on':'')+'">☀️ Matin</button><button data-rt="s" class="'+(RT==='s'?'on':'')+'">🌙 Soir</button></div>'+
   '<div class="rtb"><i style="width:'+Math.round(100*done/L.length)+'%"></i></div><p class="soft" style="margin:0 0 4px">'+done+' sur '+L.length+' faites</p>'+
@@ -307,7 +308,7 @@ function drawCare(){
   document.getElementById('v-care').innerHTML=VIS+routineHTML(i)+
   '<div class="card"><h2>Soins du visage</h2><div class="step"><b>Chaque matin</b><img class="cimg" src="img/c-matin.webp" alt=""><ol class="kl"><li>Mousse nettoyante kojic</li><li>Sérum kojic + niacinamide</li><li>Gel yeux</li><li>Crème capsule kojic</li><li><b>Crème solaire SPF 50 en dernier, toujours</b>, même quand il fait gris : les soins éclaircissants rendent la peau sensible au soleil.</li></ol></div>'+
   '<div class="step"><b>Chaque soir</b><img class="cimg" src="img/c-soir.webp" alt=""><ol class="kl"><li>Mousse nettoyante</li><li>UN SEUL produit fort, selon le jour</li><li>Sérum</li><li>Gel yeux</li><li>Crème capsule</li></ol></div>'+
-  '<div class="alert yel" style="margin:10px 0">Ce soir : '+fortDuJour(today())+'</div><b>Produits forts du soir</b><ul class="kl">'+fd+'</ul><p class="soft" style="margin:8px 0 0">Jamais rétinal et tonique glycolique le même soir.</p>'+
+  '<div class="step"><b>Dimanche soir : appareil rose</b><img src="img/r/appareil.webp" alt="" style="width:84px;float:right;margin:0 0 4px 8px">Avec la mousse, réglage le plus doux, 20 secondes, sans appuyer. Jamais un soir de rétinal, de tonique ou de peeling. Après 4 semaines de routine : aussi le mercredi.<span style="display:block;clear:both"></span></div><div class="alert yel" style="margin:10px 0">Ce soir : '+fortDuJour(today())+'</div><b>Produits forts du soir</b><ul class="kl">'+fd+'</ul><p class="soft" style="margin:8px 0 0">Jamais rétinal et tonique glycolique le même soir.</p>'+
   '<div class="warn">Si ça pique ou brûle fort, rince et saute le produit fort 3 jours.</div></div>'+
   '<div class="card"><h2>Corps et cou</h2><div class="step" style="margin:0 0 8px"><img class="cimg" src="img/c-cou.webp" alt=""></div><ul class="kl"><li><b>Mercredi et samedi, sous la douche :</b> pain exfoliant Topicrem Mela dans ton filet à savon, sur le corps (pas sur le visage).</li><li><b>Tous les jours après la douche :</b> lait Topicrem Mela sur le cou, les fesses et le corps.</li><li><b>Eau :</b> au moins 1,5 litre par jour.</li><li><b>Cure de Granions Veinomix Fort</b> pour la rétention d\'eau : 1 boîte pour commencer.</li></ul></div>';
 }
