@@ -62,6 +62,13 @@ const secheA=s=>{const m=seche(s);return Object.assign({},m,{n:'Mousse + apparei
 const YEUX={i:'yeux',k:'yeu',n:'Gel yeux Medicube',q:'1 grain de riz par œil',path:EYE,w:22,sc:[DOSE('yeu','Un grain de riz par œil','Sur le bout du doigt.','Le contour des yeux est tout petit. Trop de gel coule dans l\'œil et pique.'),
  sc('Un petit point sous chaque œil',"Sur l'os, pas au ras des cils.",4,'dabs'),
  sc('Tapote doucement','Regarde vers le haut. Index et majeur collés, du coin du nez vers la tempe.',7,'tap'),go('Pas besoin que ça sèche.')]};
+// patchs Abib : mercredi, samedi et dimanche soir, les soirs sans produit fort
+const PATCH={i:'patch',k:'yeu',n:'Patchs yeux Abib',q:'1 patch par œil',path:EYE,w:22,mute:1,sc:[
+ sc('Pose un patch sous chaque œil',"Avec la petite spatule. Le côté large vers la tempe, pas collé aux cils.",5,'pat',{libre:1,w:"Trop près des cils, le gel coule dans l'œil et pique. Referme bien le pot tout de suite, sinon les patchs sèchent."}),
+ sc('Laisse poser 20 minutes','Tu peux t\'allonger. Si ça pique fort, enlève et rince.',6,'pos',{min:20,w:"Il faut ce temps pour que les éclaircissants passent dans la peau. Plus longtemps, le patch sèche et reprend l'eau de ta peau."}),
+ sc('Enlève les patchs','Tout doucement, du côté du nez vers la tempe. Et à la poubelle : un patch ne sert qu\'une fois.',4,'ote',{libre:1,w:"La peau sous les yeux est très fine. Tirer dessus la marque."}),
+ sc('Tapote ce qui reste','Ne rince pas. Du coin du nez vers la tempe, sans frotter.',7,'tap',{w:"Ce qui reste sur la peau continue de travailler. Frotter peut foncer les cernes."}),
+ sc('Enchaîne tout de suite',"Passe au sérum, pas besoin d'attendre.",3,'go',{w:"Le sérum et le gel yeux se mettent par-dessus sans problème."})]};
 const COUS=(k,a,b,c,d)=>[sc(a,b,4,'dabs',{cou:1,X:'cou_'+k}),sc(c,d,13,'spread',{cou:1,X:'cou_'+k})];
 const CREME=l=>({i:'creme',k:'cre',n:'Crème capsule kojic Medicube',q:'1 noisette',sc:[DOSE('cre','Une noisette de crème','Avec 2 ou 3 billes jaunes dedans.','Trop de crème reste en surface et colle. Une noisette suffit pour le visage.'),
  sc('Mélange les billes jaunes au gel orange','Sur le dos de ta main, puis pose-en sur le visage.',4,'dabs'),
@@ -90,7 +97,7 @@ const MAT=[seche(go('Peau un peu humide, c\'est bien pour le sérum.')),SER('ser
 const NAD=SER('nad','nad','Sérum NAD EGF Medicube'),FIN=CREME(sc('Visage terminé','Tu peux passer aux cuisses et au corps.',4,'fin'));
 const PRET=()=>{try{const o=JSON.parse(localStorage.getItem('flemme-soins')||'{}'),d=Object.keys(o).sort();return d.length>0&&Date.now()-new Date(d[0]+'T00:00:00')>=28*864e5&&Object.values(o).join('').length>=20}catch(e){return false}};
 const ROUGE=()=>PRET()?PEEL:Object.assign({},PEEL,{sc:PEEL.sc.map((c,i)=>i?c:Object.assign({},c,{s:'Seulement après 4 semaines de routine. Avant, le vendredi, fais le soin du mardi.'}))});
-const SOI=k=>k==='p'?[seche(wait('1 minute','La peau doit être bien sèche avant le produit fort.')),ROUGE(),FIN]:[k==='0'?(APP()?secheA:seche)(go('Ce soir, pas de produit fort.')):seche(wait('1 minute','La peau doit être bien sèche avant le produit fort.')),...(k==='r'?[RET]:k==='t'?[TON]:[]),NAD,YEUX,FIN];
+const SOI=k=>k==='p'?[seche(wait('1 minute','La peau doit être bien sèche avant le produit fort.')),ROUGE(),FIN]:[k==='0'?(APP()?secheA:seche)(go('Ce soir, pas de produit fort.')):seche(wait('1 minute','La peau doit être bien sèche avant le produit fort.')),...(k==='r'?[RET]:k==='t'?[TON]:[PATCH]),NAD,YEUX,FIN];
 let q=new URLSearchParams(location.search),day=new Date().getDay(),M=q.get('m')||(new Date().getHours()<15?'m':'s'),K=['0','r','t','0','r','p','0'][day],L,I=+q.get('e')||0,S=0,T=0,play=false,E_=1;
 const clamp=x=>Math.max(0,Math.min(1,x)),ez=x=>x*x*(3-2*x);
 const probe=document.createElementNS('http://www.w3.org/2000/svg','path');
@@ -111,6 +118,8 @@ const appa=(p,g)=>{const n=APPZ.length,i=Math.min(n-1,APPZ.findIndex(z=>p<=z[3])
  // passage d'une zone à l'autre : la main glisse, la nouvelle prise remplace l'ancienne
  if(nx&&f>1-m){const u=ez((f-1+m)/m),x=X+(nx[1]-X)*u,yy=Y+(y(nx[2])-Y)*u;if(nx[0]===z[0])o[z[0]]=[x,yy,1];else{o[z[0]]=[x,yy,u<.5?1:clamp(2-2*u)*1];o[nx[0]]=[x,yy,clamp(u*2)]}}else o[z[0]]=[X,Y,1];
  return[o,a[4]+(z[4]-a[4])*f]};
+// les deux patchs, côté large vers la tempe
+const patchs=(A,o)=>A.map((v,i)=>{if(v<=0)return'';const Y=203+(218-203)*G().sy,d=o?(1-v)*26:0,e=o?0:(1-v)*22;return`<g transform="translate(${i?360:0} ${(Y+1).toFixed(1)}) scale(${i?-1:1} 1) translate(${-d} ${d*.3+e})" opacity="${clamp(v*2.5).toFixed(2)}"><path d="M166 3C158 9 142 8 128 -1C121 -5 114 0 116 9C119 22 136 27 149 21C159 17 166 11 168 6C169 3 168 1 166 3Z" fill="#f08a45" fill-opacity=".62" stroke="#ffd9b8" stroke-opacity=".8" stroke-width="1"/><path d="M122 4C132 13 148 14 160 8" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.400" stroke-linecap="round"/><path d="M124 15C132 20 142 20 150 16" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.600" stroke-linecap="round"/></g>`}).join('');
 let used;const show=(n,o,m)=>{const g=LAY['v-'+n];if(!g||o<=0)return;used.add('v-'+n);g.style.display='';g.setAttribute('opacity',Math.min(1,o));m?g.setAttribute('mask',m):g.removeAttribute('mask')};
 const ZF=[[134,232],[136,184],[158,158],[202,158],[224,184],[226,232],[216,270],[180,290],[144,270],[180,226]],ZC=[[146,322],[180,328],[214,322],[180,312]],TR=1.300,CI={};
 const circ=(cou,g)=>{const key=cou+'|'+g.sy;if(CI[key])return CI[key];const Z=cou?ZC:ZF.map(z=>[z[0],203+(z[1]-203)*g.sy]),n=Z.length,rx=cou?17:21,ry=cou?20:24,N=n*30,A=[];for(let j=0;j<=N;j++){const u=j/N*n,i=Math.min(n-1,Math.floor(u)),f=ez(clamp((u-i-.55)/.45)),a=Z[i],b=Z[Math.min(n-1,i+1)],t=-2.2+u*TR*2*Math.PI;A.push([a[0]+(b[0]-a[0])*f+Math.cos(t)*rx,a[1]+(b[1]-a[1])*f+Math.sin(t)*ry])}return CI[key]=A};
@@ -153,6 +162,8 @@ function draw(){const s=L[I],c=s.sc[S],D=dur(c),p=clamp(T/D),q1=T/c.d,a1=clamp(q
   show(X+'_d',1-ez(clamp(a1*1.2)),'url(#dt)');show(X+'_s',ez(a1),'url(#dt)');
   // du coin du nez vers la tempe, puis retour ; un œil, puis l'autre
   const e=q1%1<.5,h=(q1%1)*2%1,n=10,k=Math.floor(h*n),w=(h*n)%1,u=k<5?k/4:(9-k)/4,x=162-34*u,y=Y+3+4*Math.sin(u*Math.PI);if(p<.97)H=[[e?360-x:x,y+Math.abs(Math.cos(w*Math.PI))*9,1,e?66:50,0]]}
+ if(fx==='pat'||fx==='pos'||fx==='ote'){const A=fx==='pat'?[clamp(q1%1*2.6),clamp(q1%1*2.6-1)]:fx==='ote'?[1-clamp(q1%1*2.6),1-clamp(q1%1*2.6-1)]:[1,1];shut=fx==='pos'?1:0;t+=patchs(A,fx==='ote');
+  if(fx!=='pos'&&q1%1<.8){four=0;const e=q1%1*2.6<1?0:1,g=G(),Y=203+(218-203)*g.sy,h=q1%1*2.6%1;H=one([(e?216:144)+(fx==='ote'?(e?1:-1)*h*26:0),Y+14+(fx==='ote'?h*8:(1-clamp(h*2))*26),0],26)}}
  if(fx==='avoid'){show(X+'_s',1);t=avoid(a1<.08?a1/.08:.88+.12*Math.cos(q1*18))}
  if(fx==='wait'){if(X)show(X+'_s',c.pose?1:1-p*.85);if(!c.pose)t=fan(T/6)}
  if(fx==='go'){if(X)show(X+'_s',1-p*.6);const x=Math.sin(p*14)*6;u=`<g transform="translate(${VX()+52} ${VY()+56}) scale(.8)"><circle r="50" fill="#2f9e5b"/><path transform="translate(${x} 0)" d="M-24 0H18M2 -18L20 0L2 18" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`}
@@ -201,8 +212,8 @@ const VB={},vfile=k=>window.VO&&VO[k]||(k.startsWith('son/')?k:'voix/'+k)+'.mp3'
 const vload=k=>VB[k]=VB[k]||(async()=>{const u=vfile(k);let b;if(u.startsWith('data:')){const t=atob(u.split(',')[1]);const a=new Uint8Array(t.length);for(let i=0;i<t.length;i++)a[i]=t.charCodeAt(i);b=a.buffer}else b=await(await fetch(u)).arrayBuffer();return new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))})();
 const VA={avoid:'retinal_avoid',towel:'mousse_towel'};const vkey=()=>{const s=L[I],c=s.sc[S];if(c.cou&&(s.k==='ser'||s.k==='nad'))return c.fx==='pip'?'creme_dabs1':'creme_spread1';if(s.i==='peel'&&VA[c.fx])return VA[c.fx];return(s.i==='nad'?'serum':s.i)+'_'+c.fx+(c.cou&&c.fx!=='rinse'?1:'')};
 function hush(){VT++;try{VX_&&VX_.stop()}catch(e){}VX_=null}
-async function say(k,wait=0){hush();if(!VOIX||MODE!=='r'||!play||!AC)return;const n=VT;try{const b=await vload(k);if(n!==VT)return;const o=AC.createBufferSource();o.buffer=b;o.connect(AC.destination);o.onended=()=>{if(VX_===o)VX_=null};VX_=o;o.start(AC.currentTime+wait)}catch(e){VX_=null}
- const c=L[I],m=c.sc[S+1]||(L[I+1]&&L[I+1].sc[0]);if(m){const q=c.sc[S+1]?c:L[I+1];vload((q.i==='nad'?'serum':q.i)+'_'+m.fx+(m.cou?1:'')).catch(()=>{})}}
+async function say(k,wait=0){hush();if(L[I].mute&&!/^r\d/.test(k))return;if(!VOIX||MODE!=='r'||!play||!AC)return;const n=VT;try{const b=await vload(k);if(n!==VT)return;const o=AC.createBufferSource();o.buffer=b;o.connect(AC.destination);o.onended=()=>{if(VX_===o)VX_=null};VX_=o;o.start(AC.currentTime+wait)}catch(e){VX_=null}
+ const c=L[I],m=c.sc[S+1]||(L[I+1]&&L[I+1].sc[0]);if(m){const q=c.sc[S+1]?c:L[I+1];if(!q.mute)vload((q.i==='nad'?'serum':q.i)+'_'+m.fx+(m.cou?1:'')).catch(()=>{})}}
 // bruits réels (BigSoundBank, CC0) : une boucle par geste, plus douce quand la voix parle
 const PER={eau:10.8,mousse:8.3,peau:5.6,papier:4.7},LV={eau:.55,mousse:.6,peau:.4,papier:.5,coton:.18};let AM=null,AMK='',AV=-1;
 function amb(k){if(!AC||!VOIX)k='';if(k!==AMK){if(AM){const g=AM.g,o=AM.o;g.gain.cancelScheduledValues(AC.currentTime);g.gain.setTargetAtTime(0,AC.currentTime,.09);try{o.stop(AC.currentTime+.6)}catch(e){}}AM=null;AMK=k;AV=-1;if(k){const f=k==='coton'?'peau':k;vload('son/'+f).then(b=>{if(AMK!==k||AM)return;const o=AC.createBufferSource(),g=AC.createGain();o.buffer=b;o.loop=true;o.loopStart=.1;o.loopEnd=.1+PER[f];g.gain.value=0;o.connect(g).connect(AC.destination);o.start(0,.1);AM={o,g}}).catch(()=>{})}}
