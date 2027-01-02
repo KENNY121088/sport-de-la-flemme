@@ -281,12 +281,12 @@ function habitsHTML(i){
 let RT=new Date().getHours()<15?'m':'s';
 function routineHTML(i){
   const H=(S.p2.hab=S.p2.hab||{}),D=H[i]||{},pz=pause(i),fort=fortDuJour(today()),rest=/^Repos/.test(fort);
-  const M=[['mmousse','Mousse nettoyante','Medicube capsules kojic. Sur peau mouillée, 20 secondes, puis rince.','img/p-mousse.webp'],
+  const M=[['mmousse','Mousse nettoyante','Medicube orange « 100 Kojic Acid ». Sur peau mouillée, 20 secondes, puis rince.','img/p-mousse.webp'],
    ['mser','Sérum kojic + niacinamide','Medicube en capsules. Quelques gouttes sur tout le visage.','img/p-serum.webp'],
    ['myeux','Gel yeux','Une petite noisette autour des yeux, en tapotant.','img/p-yeux.webp'],
    ['mcrem','Crème capsule kojic','Sur le visage et le cou.','img/p-capsule.webp'],
    ['mspf','Crème solaire SPF 50','En DERNIER, toujours, même quand il fait gris.','img/p-spf.webp']];
-  const N=[['smousse','Mousse nettoyante','Medicube capsules kojic. Sur peau mouillée, 20 secondes, puis rince.','img/p-mousse.webp'],
+  const N=[['smousse','Mousse nettoyante','Medicube orange « 100 Kojic Acid ». Sur peau mouillée, 20 secondes, puis rince.','img/p-mousse.webp'],
    rest?null:['sfort','Produit fort : '+fort.replace(/\s*\(.*$/,''),'Le seul produit fort de ce soir'+(fort.indexOf('(')>0?' : '+fort.slice(fort.indexOf('(')+1,-1):'')+'.',/rétinal/i.test(fort)?'img/p-retinal.webp':'img/p-tonique.webp'],
    rest?['spatch','Patchs yeux Abib','Un sous chaque œil, 20 minutes. Tu tapotes ce qui reste, tu ne rinces pas.','img/r/patch.webp']:null,
    ['sser','Sérum anti-âge NAD EGF','Le soir seulement, avant la crème.','img/p-nad.webp'],
@@ -294,7 +294,7 @@ function routineHTML(i){
    ['screm','Crème capsule kojic','Sur le visage et le cou.','img/p-capsule.webp'],
    VENTJ()?['spalp','Cuisses : huile + appareil','12 minutes en tout, niveau 1. Touche « Faire mes cuisses ».','img/c/p-app.webp']:['sperc','Cuisses : Percutaféine','3 minutes en tout, sur peau propre et sèche. Pas d\'appareil ce soir.','img/c/p-gel.webp'],
    ['scorps','Après la douche : lait Topicrem Mela','Cou, fesses et corps. Mercredi et samedi : pain exfoliant avant.','img/p-topicrem.webp']].filter(Boolean);
-  if(new Date().getDay()===0)N[0][2]='Medicube capsules kojic. Ce soir avec ton appareil rose, réglage doux, 20 secondes, puis rince.';
+  if(new Date().getDay()===0)N[0][2]='Medicube orange « 100 Kojic Acid ». Ce soir avec ton appareil rose, réglage doux, 20 secondes, puis rince.';
   const L=RT==='m'?M:N,done=L.filter(x=>D[x[0]]).length;
   return '<div class="card"><h2>Ma routine</h2><div class="rtt"><button data-rt="m" class="'+(RT==='m'?'on':'')+'">☀️ Matin</button><button data-rt="s" class="'+(RT==='s'?'on':'')+'">🌙 Soir</button></div>'+
   '<div class="rtb"><i style="width:'+Math.round(100*done/L.length)+'%"></i></div><p class="soft" style="margin:0 0 4px">'+done+' sur '+L.length+' faites</p>'+
