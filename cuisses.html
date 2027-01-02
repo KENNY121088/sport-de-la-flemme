@@ -33,6 +33,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible{o
 <a class="lien" id="ph" href="suivi.html#cuisses" style="margin:0">📸 Mes photos avant / après</a>
 <p class="wn" id="wn"></p>
 </div>
+<script src="fond.js"></script>
 <script>
 const SEULE=!!window.IMC,R_=n=>SEULE?IMC[n]:n==='main'?'img/r/v-main4.webp':'img/c/'+n+'.webp',$=i=>document.getElementById(i);
 document.querySelectorAll('[data-r]').forEach(e=>e.setAttribute('href',R_(e.dataset.r)));if(SEULE){$('rt').hidden=$('ph').hidden=true;$('st').style.gridRow='1/14'}let MODE='r';
@@ -78,7 +79,7 @@ function gel(z,p){$('go_').innerHTML='';$('mt').setAttribute('d','');if(P>7)retu
 function coin(){const v=$('v'),m=v.getScreenCTM(),r=v.getBoundingClientRect();if(m)$('tg').setAttribute('transform','translate('+(r.left-m.e)/m.a+' '+(r.top-m.f)/m.d+')')}addEventListener('resize',coin);
 // voix, sons, cloche
 let AC=null,VX=null,VT=0,VOIX=true,WL=null;try{VOIX=localStorage.getItem('flemme-voix')!=='0'}catch(e){}
-const unlock=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}};['pointerdown','touchend','click'].forEach(n=>document.addEventListener(n,unlock));
+const unlock=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}const neuf=AC&&FOND.revenu();if(neuf){try{AC.close()}catch(e){}AC=null;AM=null;AMK='';MO=null;MOW=false;VX=null;DG=0}try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}FOND.toucher(play)};['pointerdown','touchend','click'].forEach(n=>document.addEventListener(n,unlock));
 const cloche=(d,f,v)=>[[1,1,1.6],[2.01,.45,1.1],[3.02,.22,.7],[5.4,.1,.35]].forEach(([m,a,l])=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+d;o.frequency.value=f*m;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*a,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+l+.05)});
 let DG=0;function ding(){DG=AC?AC.currentTime:0;try{[[0,1047],[.25,1319],[.5,1568],[1.3,1047],[1.55,1319],[1.8,1568]].forEach(([d,f])=>cloche(d,f,.4))}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200,600,200])}catch(e){}}
 const VB={},vload=k=>VB[k]=VB[k]||(async()=>{const u=window.VO&&VO[k]||(k.startsWith('son/')?k:'voix/'+k)+'.mp3';let b;if(u.startsWith('data:')){const t=atob(u.split(',')[1]),a=new Uint8Array(t.length);for(let i=0;i<t.length;i++)a[i]=t.charCodeAt(i);b=a.buffer}else b=await(await fetch(u)).arrayBuffer();return new Promise((ok,ko)=>AC.decodeAudioData(b,ok,ko))})();
@@ -91,7 +92,7 @@ const bruit=(k,v)=>{if(AC&&VOIX)vload('son/'+k).then(b=>{const o=AC.createBuffer
 // le moteur de l'appareil : il force un peu quand la ventouse aspire, il repart plus léger en l'air
 let MO=null,MOW=false;function moteur(on,force){on=on&&AC&&VOIX&&play;if(on&&!MO&&!MOW){MOW=true;vload('son/moteur').then(b=>{MOW=false;if(MO||!play)return;const o=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=1800;o.buffer=b;o.loop=true;o.loopStart=.12;o.loopEnd=.12+6.400;o.playbackRate.value=.6;g.gain.value=0;o.connect(f).connect(g).connect(AC.destination);o.start(0,.12);MO={o,g,f}}).catch(()=>MOW=false)}
  if(MO){const t=AC.currentTime;if(!on){MO.g.gain.setTargetAtTime(0,t,.1);MO.o.playbackRate.setTargetAtTime(.5,t,.15);try{MO.o.stop(t+.9)}catch(e){}MO=null}else{MO.g.gain.setTargetAtTime((.34+.1*force)*(VX?.4:1),t,.12);MO.o.playbackRate.setTargetAtTime(1.02-.13*force,t,.18);MO.f.frequency.setTargetAtTime(1900-800*force,t,.18)}}}
-async function awake(){try{if(play&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>WL=null)}else if(!play&&WL)await WL.release()}catch(e){}}document.addEventListener('visibilitychange',()=>{if(!document.hidden)awake()});
+async function awake(){try{if(play&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>WL=null)}else if(!play&&WL)await WL.release()}catch(e){}}document.addEventListener('visibilitychange',()=>{if(!document.hidden){awake();try{AC&&AC.resume()}catch(e){}}});
 function setPlay(x){play=x;$('pl').textContent=x?'Pause':'Lecture';if(x)$('go').hidden=true;else{hush();amb('');moteur(false,0)}awake()}
 function aller(i){P=Math.max(0,Math.min(8,i));T=0;key='';if(P===8&&play&&MODE==='r')coche();draw()}
 $('go').onclick=()=>{unlock();setPlay(true);aller(P>7?0:P);scrollTo({top:0,behavior:'smooth'})};
@@ -108,7 +109,7 @@ function week(){const td=iso(J0()),e=plus(W,6),m=x=>dt(x).toLocaleDateString('fr
 $('rz').onclick=e=>{if(!e.target.closest('button'))return;delete SO[iso(J0())];keep();setPlay(false);aller(0);week()};
 $('wp').onclick=()=>{W=plus(W,-7);week()};$('wx').onclick=()=>{W=plus(W,7);week()};
 $('wk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.d;SO[k]?delete SO[k]:SO[k]=VENT.includes(dt(k).getDay())?1:'g';keep();week()};const coche=()=>{SO[iso(J0())]=GEL?'g':1;W=lundi(iso(J0()));keep();week()};week();
-let gt=-1;function loop(n){const d=(n-last)/1000;last=n;if(play&&P<8){const T0=T;T+=d;const f=D(P);if(P%4&&MODE==='r'&&T0<f-10&&T>=f-10)say('r10');if(P%4===0&&!GEL){const i=[.07,.125,.18,.235].findIndex(x=>T0<x*f&&T>=x*f);if(i>=0)bruit('goutte',.8)}if(T>=f){if(P%4&&MODE==='r')ding();aller(P+1)}const G=ges();amb((GEL?P%4>0:P%4===0&&T>f*.27&&T<f*.95)?'peau':'');moteur(P<8&&G.g>=0,G.g===1?1:G.g===0?ez((G.p-.5)/.28):G.g===2?1-ez(G.p/.16):0)}else if(play){amb('');moteur(false,0)}draw();requestAnimationFrame(loop)}
+let gt=-1;function loop(n){const d=(n-last)/1000;last=n;if(play&&P<8){const T0=T;T+=d;const f=D(P);if(P%4&&MODE==='r'&&T0<f-10&&T>=f-10&&T<f)say('r10');if(P%4===0&&!GEL){const i=[.07,.125,.18,.235].findIndex(x=>T0<x*f&&T>=x*f);if(i>=0)bruit('goutte',.8)}if(T>=f){if(P%4&&MODE==='r')FOND.sonne()||ding();aller(P+1)}const G=ges();amb((GEL?P%4>0:P%4===0&&T>f*.27&&T<f*.95)?'peau':'');moteur(P<8&&G.g>=0,G.g===1?1:G.g===0?ez((G.p-.5)/.28):G.g===2?1-ez(G.p/.16):0)}else if(play){amb('');moteur(false,0)}FOND.suivre(play&&P<8,P<8&&P%4&&MODE==='r'?D(P)-T:null,''+P,'Mes cuisses');draw();requestAnimationFrame(loop)}
 // les jours : mardi, jeudi, samedi l'appareil ; les autres soirs, le gel
 function jour(d){day=d;GEL=!VENT.includes(d);document.querySelectorAll('[data-j]').forEach(b=>b.classList.toggle('on',+b.dataset.j===d));
  const g1=Object.keys(SO).filter(k=>SO[k]==='g').sort()[0],fi=GEL&&g1&&(J0()-new Date(g1+'T12:00:00'))/864e5>=30;

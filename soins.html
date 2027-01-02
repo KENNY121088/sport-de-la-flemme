@@ -37,6 +37,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible{o
 <div id="bas"><a class="lien" href="suivi.html">📸 Mes photos avant / après</a><button class="lien" id="mv">Mettre mon visage</button><input type="file" id="mf" accept="image/*" hidden></div>
 
 </div>
+<script src="fond.js"></script>
 <script>
 let PACK=window.PACK||null;const SEULE=!!window.PACK;const R_=n=>PACK&&PACK.img&&PACK.img[n]||'img/r/'+n+'.webp',G=()=>PACK?PACK.g:P0.g,D_=k=>(PACK?PACK.dp:DP)[k];
 const $=i=>document.getElementById(i),P0={dp:null,g:{x:16,y:32.2,w:326.4,h:435.2,vb:'16 34 326 386',sy:1,m:273}},KEY='flemme-visage';
@@ -159,7 +160,7 @@ function draw(){const s=L[I],c=s.sc[S],D=dur(c),p=clamp(T/D),q1=T/c.d,a1=clamp(q
   show(X+'_s',1,k<1?'url(#tr)':'')}
  if(fx==='tap'){four=2;if(PACK&&PACK.img['v-haut'])show('haut',1);const g=G(),Y=203+(218-203)*g.sy-(g.sy>1?3:0);
   $('dtp').innerHTML=[20,14,9].map((w,i)=>['M128 '+(Y+1)+'Q145 '+(Y+9)+' 163 '+(Y+2),'M232 '+(Y+1)+'Q215 '+(Y+9)+' 197 '+(Y+2)].map(d=>`<path d="${d}" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="${w}" opacity="${[.35,.5,1][i]}"/>`).join('')).join('');
-  show(X+'_d',1-ez(clamp(a1*1.2)),'url(#dt)');show(X+'_s',ez(a1),'url(#dt)');
+  if(s.i!=='patch')show(X+'_d',1-ez(clamp(a1*1.2)),'url(#dt)');show(X+'_s',ez(a1),'url(#dt)');
   // du coin du nez vers la tempe, puis retour ; un œil, puis l'autre
   const e=q1%1<.5,h=(q1%1)*2%1,n=10,k=Math.floor(h*n),w=(h*n)%1,u=k<5?k/4:(9-k)/4,x=162-34*u,y=Y+3+4*Math.sin(u*Math.PI);if(p<.97)H=[[e?360-x:x,y+Math.abs(Math.cos(w*Math.PI))*9,1,e?66:50,0]]}
  if(fx==='pat'||fx==='pos'||fx==='ote'){const A=fx==='pat'?[clamp(q1%1*2.6),clamp(q1%1*2.6-1)]:fx==='ote'?[1-clamp(q1%1*2.6),1-clamp(q1%1*2.6-1)]:[1,1];shut=fx==='pos'?1:0;t+=patchs(A,fx==='ote');
@@ -202,7 +203,7 @@ $('wp').onclick=()=>{W=plus(W,-7);week()};$('wn').onclick=()=>{W=plus(W,7);week(
 window.CAL=()=>{try{SO=JSON.parse(localStorage.getItem('flemme-soins')||'{}')}catch(e){}W=lundi(today());week()};week();
 window.COCHE=m=>{const k=new Date().getHours()<5?plus(today(),-1):today(),v=SO[k]||'';if(!v.includes(m)){SO[k]='ms'.split('').filter(x=>x===m||v.includes(x)).join('');keep()}W=lundi(k);week()}}
 // vrai minuteur : son + vibration à la fin, écran gardé allumé
-let AC=null,WL=null;const unlock=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}};
+let AC=null,WL=null;const unlock=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}const neuf=AC&&FOND.revenu();if(neuf){try{AC.close()}catch(e){}AC=null;AM=null;AMK='';VX_=null;DG=0}try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}FOND.toucher(play);if(neuf&&play&&!SEC(L[I].sc[S]))say(vkey())};
 ['pointerdown','touchend','click'].forEach(n=>document.addEventListener(n,unlock));
 // une clochette : fondamentale + harmoniques qui s'éteignent
 const cloche=(d,f,v)=>[[1,1,1.6],[2.01,.45,1.1],[3.02,.22,.7],[5.4,.1,.35]].forEach(([m,a,l])=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+d;o.frequency.value=f*m;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*a,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+l+.05)});
@@ -228,10 +229,10 @@ let DG=0;let DL=2.4;function ding(){DL=2.4;DG=AC?AC.currentTime:0;try{[[0,1047],
 const petit=()=>{DG=AC?AC.currentTime:0;DL=.7;try{cloche(0,1319,.3)}catch(e){}};
 $('go').onclick=()=>{unlock();try{cloche(.05,1319,.3)}catch(e){}$('go').hidden=true;last=performance.now();setPlay(true);say(vkey(),.8);scrollTo({top:0,behavior:'smooth'})};
 async function awake(){try{if(MODE==='r'&&play&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>WL=null)}else if((MODE!=='r'||!play)&&WL)await WL.release()}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)awake()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){awake();try{AC&&AC.resume()}catch(e){}}});
 const vo=()=>$('vo').textContent=VOIX?'🔊':'🔇';vo();
 $('mo').onclick=e=>{const b=e.target.closest('button');if(b&&b.id==='vo'){VOIX=!VOIX;try{localStorage.setItem('flemme-voix',VOIX?'1':'0')}catch(e){}vo();VOIX?say(vkey()):hush()}else if(b){MODE=b.dataset.v;I=0;setPlay(true);build();awake()}};
-let last=performance.now();function loop(n){const c=L[I].sc[S],real=MODE==='r'&&SEC(c),d=(n-last)/1000;last=n;if(play){const T0=T;T+=real?d:Math.min(.1,d)*(MODE==='r'?1:.72);if(real&&c.min>=1){const D=dur(c);if(c.fx==='foam'&&T0<D-30&&T>=D-30)say('r30');if(T0<D-10&&T>=D-10)say('r10')}if(T>=dur(c)&&VX_&&!real&&T<dur(c)+5)draw();else if(T>=dur(c)){if(real)c.min?ding():petit();next()}else draw()}if(typeof AMB!=='undefined')sons();requestAnimationFrame(loop)}
+let last=performance.now();function loop(n){const c=L[I].sc[S],real=MODE==='r'&&SEC(c),d=(n-last)/1000;last=n;if(play){const T0=T;T+=real?d:Math.min(.1,d)*(MODE==='r'?1:.72);if(real&&c.min>=1){const D=dur(c);if(c.fx==='foam'&&T0<D-30&&T>=D-30&&T<D)say('r30');if(T0<D-10&&T>=D-10&&T<D)say('r10')}if(T>=dur(c)&&VX_&&!real&&T<dur(c)+5)draw();else if(T>=dur(c)){if(real)c.min?FOND.sonne()||ding():petit();next()}else draw()}if(typeof AMB!=='undefined')sons();{const c=L[I].sc[S];FOND.suivre(play&&MODE==='r',c.min>=1?dur(c)-T:null,I+'/'+S,c.t)}requestAnimationFrame(loop)}
 document.querySelectorAll('[data-r]').forEach(e=>e.setAttribute('href',R_(e.dataset.r)));
 build();requestAnimationFrame(loop);
 // ton visage : gardé dans ce téléphone seulement, jamais envoyé
